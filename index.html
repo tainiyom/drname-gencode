@@ -1,0 +1,2067 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.line-scdn.net; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dr.Name ระบบส่ง Gen code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF6F5; --surface:#FFFFFF; --surface-2:#F3F9F8;
+  --ink:#1E2430; --ink-2:#48525F; --ink-3:#5F6A7A;
+  --line:#D3E4E2; --line-strong:#A9C4C1;
+  --accent:#1B7A73; --accent-ink:#FFFFFF; --accent-soft:#DDF1F0; --accent-deep:#0F5C56;
+  --teal:#1B7A73; --teal-soft:#D9F1EF;
+  --band:#66C4C4; --band-ink:#0B302D; --band-line:#1B7A73; --band-grid:rgba(255,255,255,.3); --band-grid-minor:rgba(255,255,255,.12); --band-wave:rgba(255,255,255,.7); --band-cell:#84CFCC;
+  --sun:#E4F3C6; --sun-ink:#22300A; --sun-line:#8CC63F; --sun-grid:rgba(255,255,255,.6); --sun-grid-minor:rgba(255,255,255,.3);
+  --amber:#6F5200; --amber-soft:#FDF3C4;
+  --grey-soft:#E3ECEB; --danger:#BF1230; --focus:#0F5C56;
+  --font:"Anuphan","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A1E; --surface:#18272A; --surface-2:#1F3236;
+    --ink:#E9F3F2; --ink-2:#B7C8C6; --ink-3:#8AA3A1;
+    --line:#2A3F42; --line-strong:#456367;
+    --accent:#6FD0CC; --accent-ink:#06201E; --accent-soft:#143F3C; --accent-deep:#8FE0DC;
+    --teal:#5CCFC5; --teal-soft:#123B39; --band:#1C5F5A; --band-ink:#EAF7F5; --band-line:#1B7A73; --band-grid:rgba(255,255,255,.1); --band-grid-minor:rgba(255,255,255,.04); --band-wave:rgba(255,255,255,.26); --band-cell:#27706B; --sun:#2F3D12; --sun-ink:#E4F3C6; --sun-line:#FAE778; --sun-grid:rgba(255,255,255,.07); --sun-grid-minor:rgba(255,255,255,.03);
+    --amber:#FFBC57; --amber-soft:#3D2C0C;
+    --grey-soft:#22363A; --danger:#FF7C8F; --focus:#8FE0DC;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A1E; --surface:#18272A; --surface-2:#1F3236;
+  --ink:#E9F3F2; --ink-2:#B7C8C6; --ink-3:#8AA3A1;
+  --line:#2A3F42; --line-strong:#456367;
+  --accent:#6FD0CC; --accent-ink:#06201E; --accent-soft:#143F3C; --accent-deep:#8FE0DC;
+  --teal:#5CCFC5; --teal-soft:#123B39; --band:#1C5F5A; --band-ink:#EAF7F5; --band-line:#1B7A73; --band-grid:rgba(255,255,255,.1); --band-grid-minor:rgba(255,255,255,.04); --band-wave:rgba(255,255,255,.26); --band-cell:#27706B; --sun:#2F3D12; --sun-ink:#E4F3C6; --sun-line:#FAE778; --sun-grid:rgba(255,255,255,.07); --sun-grid-minor:rgba(255,255,255,.03);
+  --amber:#FFBC57; --amber-soft:#3D2C0C;
+  --grey-soft:#22363A; --danger:#FF7C8F; --focus:#8FE0DC;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.6rem;line-height:1.3;font-weight:700;letter-spacing:-.005em}
+h2{font-size:1.15rem;line-height:1.4;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+.band{position:relative;overflow:hidden;background-color:var(--band);background-image:linear-gradient(var(--band-grid) 1px,transparent 1px),linear-gradient(90deg,var(--band-grid) 1px,transparent 1px),linear-gradient(var(--band-grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--band-grid-minor) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:-1px -1px;color:var(--band-ink)}
+.band__sci{position:absolute;top:0;right:0;width:min(64%,560px);height:calc(100% - 10px);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.sci-wave{fill:none;stroke:var(--band-wave);stroke-width:1.6;stroke-linecap:round}
+.sci-drop line{stroke:var(--band-wave);stroke-width:1;stroke-dasharray:2 4}
+.sci-node circle{fill:var(--band);stroke:var(--band-wave);stroke-width:1.6}
+.sci-axis{stroke:var(--band-wave);stroke-width:1}
+.band::after{content:"";display:block;height:10px;background:linear-gradient(var(--band-line) 0 50%,var(--sun-line) 50% 100%)}
+.brand{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:16px 20px}
+.brand__id{display:flex;align-items:center;gap:10px;min-width:0}
+.brand__logo{height:36px;width:auto;max-width:132px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;display:block;flex:none}
+.brand__name{font-weight:700;font-size:1.2rem;line-height:1.3}
+.brand__who{font-size:.85rem;color:var(--band-ink);background:var(--band);padding:2px 10px;border-radius:999px}
+.brand__who:empty{display:none}
+.brand__acct{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.admin-grid.admin-grid--one{grid-template-columns:minmax(0,1fr)}
+.urow{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:var(--grey-soft);display:block}
+.avatar--none{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;color:var(--ink-2)}
+#userTable{min-width:560px}
+#userTable select{min-height:36px;padding:5px 8px;font-size:.88rem;min-width:130px}
+.roles{margin:8px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--ink-2)}
+.roles b{color:var(--ink)}
+.cover{position:relative;max-width:600px;margin:0 auto;overflow:hidden;background:var(--grey-soft)}
+.cover__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cover__track::-webkit-scrollbar{display:none}
+.cover__slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:5 / 2}
+.cover__slide img{width:100%;height:100%;object-fit:cover;display:block}
+.cover__dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px}
+.cover__dots button{position:relative;width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer}
+.cover__dots button::before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.28)}
+.cover__dots button[aria-current="true"]::before{inset:8px 2px;border-radius:4px;background:#fff}
+@media (min-width:640px){.cover{margin-top:18px;border-radius:16px}}
+.bthumb{width:104px;aspect-ratio:5 / 2;object-fit:cover;border-radius:6px;display:block;flex:none;background:var(--grey-soft)}
+.upl{position:relative}
+.upl:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.tabs{display:flex;gap:22px;max-width:1140px;margin:8px auto 0;border-bottom:1px solid var(--line);overflow-x:auto}
+@media (max-width:1180px){.tabs{margin-left:20px;margin-right:20px}}
+.tabs button{background:none;border:0;padding:10px 0;font-weight:500;color:var(--ink-3);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+main{max-width:600px;margin:0 auto;padding:26px 20px 90px}
+main.wide{max-width:1180px}
+.lede{color:var(--ink-2);margin-top:6px;max-width:34em}
+.notice{background:var(--sun);color:var(--sun-ink);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-weight:500}
+
+.howto{margin-top:16px;background-color:var(--sun);background-image:linear-gradient(var(--sun-grid) 1px,transparent 1px),linear-gradient(90deg,var(--sun-grid) 1px,transparent 1px),linear-gradient(var(--sun-grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--sun-grid-minor) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:-1px -1px;color:var(--sun-ink);border-radius:12px;padding:0 16px}
+.howto summary{cursor:pointer;padding:12px 0;font-weight:600}
+.howto ol{margin:0;padding:0 0 6px 1.3em}
+.howto p{font-size:.85rem;padding-bottom:14px}
+
+.panel{background:var(--surface);border-radius:14px;padding:16px;margin-top:20px}
+.field{margin-top:14px}
+.field:first-child{margin-top:0}
+.field label,.field legend,.field .lbl{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;padding:0}
+.hint{font-size:.85rem;color:var(--ink-3);margin-top:6px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type="text"],input[type="url"],input[type="search"],select,textarea{width:100%;background:var(--surface-2);border:1.5px solid var(--line-strong);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;font-family:var(--mono);font-size:.88rem;line-height:1.5;word-break:break-all}
+input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
+.is-bad{border-color:var(--danger)!important}
+.err{color:var(--danger);font-size:.85rem;margin-top:6px;font-weight:500}
+
+.ticket{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);background:var(--surface);border-radius:16px;margin-top:20px}
+.ticket::before,.ticket::after{content:"";position:absolute;left:62px;width:20px;height:20px;border-radius:50%;background:var(--bg);transform:translateX(-50%)}
+.ticket::before{top:-10px}
+.ticket::after{bottom:-10px}
+.ticket__stub{display:flex;align-items:center;justify-content:center;background-color:var(--band);color:var(--band-ink);border-radius:16px 0 0 16px;border-right:2px dashed var(--surface);padding:16px 0}
+.stub__cell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stub__label{font-size:.75rem;font-weight:600}
+.stub__num{font-size:1.9rem;font-weight:700;line-height:1}
+.ticket__body{padding:16px;min-width:0}
+.ticket__remove{float:right;background:none;border:0;color:var(--ink-3);text-decoration:underline;cursor:pointer;padding:0 0 4px 8px;font-size:.88rem}
+.seg__opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}
+.seg__opts label{position:relative;margin:0;font-weight:500}
+.seg__opts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg__opts span{display:block;text-align:center;padding:9px 2px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface-2);font-size:.9rem}
+.seg__opts input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg__opts input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid transparent;font-weight:600;cursor:pointer}
+.btn--primary{background:var(--accent);color:var(--accent-ink);width:100%}
+.btn--dashed{background:transparent;border:1.5px dashed var(--accent);color:var(--accent-deep);width:100%;margin-top:20px}
+.btn--ghost{background:var(--surface);border-color:var(--line-strong);min-height:44px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-mini{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;padding:3px 10px;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.actions{margin-top:14px}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.pill--new{background:var(--accent-soft);color:var(--accent-deep)}
+.pill--used{background:var(--teal-soft);color:var(--teal)}
+.pill--expired{background:var(--grey-soft);color:var(--ink-2)}
+.pill--invalid,.pill--warn{background:var(--amber-soft);color:var(--amber)}
+.pill--plain{background:var(--grey-soft);color:var(--ink)}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;flex:none;vertical-align:middle}
+.dot--new{background:#F5B800}
+.dot--used{background:#22B463}
+.dot--invalid{background:#E5384F}
+.dot--expired{background:#8A94A8}
+.stcell{display:flex;align-items:center;gap:8px}
+.stat .dot,.pill .dot{width:10px;height:10px;margin-right:7px;position:relative;top:-1px}
+
+.hist{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.hist li{background:var(--surface);border-radius:14px;padding:14px 16px}
+.hist__top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.hist__prod{font-weight:600}
+.hist__meta{color:var(--ink-3);font-size:.86rem;margin-top:2px}
+.code{font-family:var(--mono);font-size:.82rem;color:var(--ink-2)}
+.hist .code{display:block;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist a,.tbl a{color:var(--accent-deep);font-weight:500}
+.empty{background:var(--surface);border-radius:14px;padding:26px 18px;margin-top:20px;color:var(--ink-2);text-align:center}
+.empty .btn{margin-top:12px;width:auto}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{background:var(--surface);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer}
+.stat[aria-pressed="true"]{border-color:var(--accent)}
+.stat b{display:block;font-size:1.5rem;line-height:1.2;font-weight:700}
+.stat span{font-size:.86rem;color:var(--ink-2)}
+.toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:16px}
+.table-wrap{overflow-x:auto;background:var(--surface);border-radius:14px;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.tbl th{text-align:left;font-weight:600;color:var(--teal);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl small{color:var(--ink-3);display:block}
+#clipTable{min-width:1140px}
+.delcell{display:flex;gap:6px;align-items:center;flex-wrap:wrap;white-space:nowrap}
+.btn-mini--danger{border-color:var(--danger);color:var(--danger)}
+.trash{margin-top:14px;background:var(--surface);border-radius:14px;padding:0 14px}
+.trash summary{cursor:pointer;padding:12px 0;font-weight:600}
+.trash .table-wrap{margin:0 0 14px;background:var(--surface-2)}
+#trashTable{min-width:760px}
+.salebox{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;white-space:nowrap;cursor:pointer}
+.salebox input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.pill--gc{background:var(--accent-soft);color:var(--accent-deep)}
+#clipTable .code{display:inline-block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+#clipTable select,#clipTable input[type=text]{min-height:36px;padding:5px 8px;font-size:.88rem}
+#clipTable select{min-width:120px}
+#clipTable input[type=text]{min-width:140px}
+.gc-hero{background-color:var(--band);color:var(--band-ink);border-radius:16px;padding:20px 18px 18px;margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.gc-hero__top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.gc-num{font-size:3.4rem;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.gc-num small{font-size:1.1rem;font-weight:600;margin-left:6px;letter-spacing:0}
+.gc-tier{background:var(--surface);color:var(--accent-deep);border-radius:999px;padding:4px 14px;font-weight:700;white-space:nowrap}
+.gc-tier--none{color:var(--ink-2)}
+.gc-bar{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.45);overflow:hidden}
+.gc-bar span{position:absolute;inset:0 auto 0 0;background:var(--band-line);border-radius:999px}
+@media (prefers-reduced-motion:no-preference){.gc-bar span{transition:width .6s ease}}
+.gc-next{font-weight:500}
+.gc-ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gc-ladder li{background:var(--surface);border:2px solid transparent;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.gc-ladder li.on{border-color:var(--accent)}
+.gc-ladder b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.gc-ladder span{font-size:.85rem;color:var(--ink-2)}
+.gc-ladder em{font-style:normal;font-weight:700;color:var(--accent-deep)}
+.gc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.gc-stats div{background:var(--surface);border-radius:14px;padding:12px}
+.gc-stats b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.gc-stats span{font-size:.82rem;color:var(--ink-2)}
+.gcswitch{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border-radius:14px;padding:14px;margin-top:12px;cursor:pointer}
+.gcswitch input{position:absolute;opacity:0;width:1px;height:1px}
+.gcswitch__track{flex:none;position:relative;width:46px;height:26px;border-radius:999px;background:var(--line-strong);margin-top:2px}
+.gcswitch__track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.gcswitch input:checked + .gcswitch__track{background:var(--accent)}
+.gcswitch input:checked + .gcswitch__track::after{transform:translateX(20px)}
+.gcswitch input:focus-visible + .gcswitch__track{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.gcswitch__track::after{transition:transform .2s}}
+.gcswitch b{display:block}
+.gcswitch small{color:var(--ink-2)}
+.gc-rule{margin-top:16px;background:var(--surface);border-radius:14px;padding:14px 16px;color:var(--ink-2);font-size:.92rem}
+.gc-rule b{color:var(--ink)}
+@media (max-width:520px){.gc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-num{font-size:2.8rem}}
+.admin-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;margin-top:32px;align-items:start}
+.admin-grid h2{margin-bottom:0}
+.plist{list-style:none;margin:12px 0 0;padding:0;background:var(--surface);border-radius:14px}
+.plist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.plist li{flex-wrap:wrap}
+.plist__main{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 220px}
+.plist__acts{margin-left:auto}
+.plist__acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.plist__acts label{position:relative;margin:0}
+.plist__acts label:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.thumb{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#fff;flex:none;display:block}
+.thumb--none{background:var(--grey-soft)}
+.thumb--lg{width:56px;height:56px;border-radius:10px}
+.picker__btn{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;text-align:left;background:var(--surface-2);border:1.5px solid var(--line-strong);border-radius:10px;padding:7px 12px;cursor:pointer}
+.picker__btn:disabled{cursor:not-allowed;opacity:.7}
+.picker__name{flex:1;min-width:0}
+.picker__name--empty{color:var(--ink-3)}
+.picker__chev{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--ink-3);flex:none}
+.picker__btn[aria-expanded="true"] .picker__chev{transform:rotate(180deg)}
+.picker__list{margin-top:6px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);max-height:330px;overflow-y:auto;padding:4px}
+.picker__opt{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;background:none;border:0;border-radius:8px;padding:4px 8px;cursor:pointer}
+.picker__opt:hover{background:var(--surface-2)}
+.picker__opt .pill{margin-left:6px;vertical-align:middle}
+.picker__opt[aria-selected="true"]{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+.padd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:center}
+.pimg{position:relative;width:48px;height:48px;border-radius:10px;border:1.5px dashed var(--line-strong);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.74rem;font-weight:500;color:var(--ink-2);overflow:hidden}
+.pimg:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.plist li:last-child{border-bottom:0}
+.pedit{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.pedit input{width:100%;min-height:38px;padding:6px 10px;font-size:.92rem}
+.pedit__acts{display:flex;gap:6px}
+.plist .off{color:var(--ink-3);text-decoration:line-through}
+.inline-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.mt{margin-top:28px}
+
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;max-width:calc(100% - 32px);text-align:center;z-index:10}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:no-preference){#toast{transition:opacity .2s,transform .2s}}
+
+@media (max-width:820px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar{grid-template-columns:1fr 1fr}
+  .toolbar input[type="search"]{grid-column:1 / -1}
+  .admin-grid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  main{padding-left:14px;padding-right:14px}
+  .brand{padding-left:14px;padding-right:14px}
+  .tabs{margin-left:14px;margin-right:14px}
+  .ticket{grid-template-columns:50px minmax(0,1fr)}
+  .ticket::before,.ticket::after{left:50px}
+  .ticket__body{padding:14px 12px}
+  
+  
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="band">
+    <svg class="band__sci" viewBox="0 0 560 80" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      <g class="sci-drop"><line x1="80" y1="26" x2="80" y2="80"/><line x1="160" y1="58" x2="160" y2="80"/><line x1="240" y1="22" x2="240" y2="80"/><line x1="320" y1="54" x2="320" y2="80"/><line x1="400" y1="30" x2="400" y2="80"/><line x1="480" y1="50" x2="480" y2="80"/></g>
+      <path class="sci-wave" d="M0 56 C34 56 46 26 80 26 S126 58 160 58 S206 22 240 22 S286 54 320 54 S366 30 400 30 S446 50 480 50 S530 38 560 38"/>
+      <g class="sci-node"><circle cx="80" cy="26" r="4"/><circle cx="160" cy="58" r="4"/><circle cx="240" cy="22" r="4"/><circle cx="320" cy="54" r="4"/><circle cx="400" cy="30" r="4"/><circle cx="480" cy="50" r="4"/></g>
+    </svg>
+    <div class="brand">
+    <span class="brand__id"><img class="brand__logo" id="brandLogo" alt="" hidden><span class="brand__name" id="brandName">Dr.Name ระบบส่ง Gen code</span></span>
+    <span class="brand__acct"><span class="brand__who" id="who">กำลังเชื่อมต่อ…</span><button type="button" class="btn-mini" id="logoutBtn" hidden>ออกจากระบบ</button></span>
+  </div></div>
+  <section class="cover" id="cover" aria-label="แคมเปญจากแบรนด์" hidden>
+    <div class="cover__track" id="coverTrack"></div>
+    <div class="cover__dots" id="coverDots"></div>
+  </section>
+  <nav class="tabs" role="tablist" aria-label="เมนูหลัก">
+    <button role="tab" id="tabbtn-send" data-tab="send" aria-selected="true" aria-controls="tab-send">ส่งโค้ด</button>
+    <button role="tab" id="tabbtn-history" data-tab="history" aria-selected="false" aria-controls="tab-history">ประวัติของฉัน</button>
+    <button role="tab" id="tabbtn-score" data-tab="score" aria-selected="false" aria-controls="tab-score" hidden>GC Score</button>
+    <button role="tab" id="tabbtn-admin" data-tab="admin" aria-selected="false" aria-controls="tab-admin" hidden>หลังบ้าน</button>
+  </nav>
+</header>
+
+<main id="main">
+  <div id="notice" class="notice" role="alert" hidden></div>
+
+  <section id="tab-send" role="tabpanel" aria-labelledby="tabbtn-send">
+    <h1>ส่ง Gen code ของคลิปคุณ</h1>
+    <p class="lede">วางรหัสจาก TikTok เลือกสินค้า แล้วแนบลิงก์คลิป แบรนด์จะนำคลิปไปยิงแอดให้</p>
+
+    <details class="howto">
+      <summary>หา Gen code ได้จากไหน</summary>
+      <ol>
+        <li>เปิดคลิปในแอป TikTok แล้วแตะจุดสามจุด</li>
+        <li>แตะ Ad settings (การตั้งค่าโฆษณา)</li>
+        <li>เปิด Ad authorization (การอนุญาตโฆษณา)</li>
+        <li>เลือกจำนวนวันที่อนุญาต แล้วแตะ Generate</li>
+        <li>คัดลอกรหัสมาวางในฟอร์มนี้</li>
+      </ol>
+      <p>ชื่อเมนูอาจต่างกันเล็กน้อยตามเวอร์ชันของแอป</p>
+    </details>
+
+    <div class="panel">
+      <div class="field">
+        <label for="handle">ชื่อช่อง TikTok</label>
+        <input id="handle" type="text" placeholder="@ชื่อช่อง" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40">
+        <p class="err" id="err-handle" hidden></p>
+      </div>
+    </div>
+
+    <p class="notice mt" id="prodHint" hidden></p>
+    <div id="clips"></div>
+
+    <button type="button" class="btn btn--dashed" id="addClip">+ เพิ่มคลิป</button>
+    <div class="actions">
+      <button type="button" class="btn btn--primary" id="saveBtn" disabled>บันทึกโค้ด</button>
+    </div>
+  </section>
+
+  <section id="tab-score" role="tabpanel" aria-labelledby="tabbtn-score" hidden>
+    <h1>GC Score ของคุณ</h1>
+    <p class="lede">สะสม 1 GC ต่อ 1 คลิปที่แบรนด์ยิงแอดแล้วเกิดยอดขายตั้งแต่บาทแรก ยิ่งสะสมมาก ค่าคอมยิ่งเพิ่ม</p>
+    <div id="score"></div>
+  </section>
+
+  <section id="tab-history" role="tabpanel" aria-labelledby="tabbtn-history" hidden>
+    <h1>ประวัติของฉัน</h1>
+    <p class="lede">โค้ดทั้งหมดที่คุณส่ง พร้อมสถานะล่าสุดจากแบรนด์</p>
+    <div id="history"></div>
+  </section>
+
+  <section id="tab-admin" role="tabpanel" aria-labelledby="tabbtn-admin" hidden>
+    <h1>โค้ดที่ครีเอเตอร์ส่งมา</h1>
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <input id="fq" type="search" placeholder="ค้นหาชื่อช่องหรือโค้ด" aria-label="ค้นหาชื่อช่องหรือโค้ด">
+      <select id="fstatus" aria-label="กรองตามสถานะ">
+        <option value="all">ทุกสถานะ</option>
+        <option value="new">รอยิงแอด</option>
+        <option value="soon">ใกล้หมดอายุ</option>
+        <option value="used">ยิงแอดแล้ว</option>
+        <option value="expired">หมดอายุ</option>
+        <option value="invalid">ใช้ไม่ได้</option>
+      </select>
+      <select id="fproduct" aria-label="กรองตามสินค้า"><option value="all">ทุกสินค้า</option></select>
+      <button type="button" class="btn btn--ghost" id="exportBtn" hidden>ดาวน์โหลด CSV</button>
+    </div>
+    <div class="table-wrap" id="clipWrap">
+      <table class="tbl" id="clipTable">
+        <thead><tr><th>ส่งเมื่อ</th><th>ช่อง</th><th>สินค้า</th><th>Gen code</th><th>คลิป</th><th>สถานะ</th><th>ยอดขาย</th><th>หมายเหตุ</th><th><span class="sr">จัดการ</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="tableEmpty" hidden></p>
+    <details class="trash" id="trashBox" hidden>
+      <summary id="trashSummary">รายการที่ลบ</summary>
+      <p class="hint">รายการที่ลบไม่นับในตาราง สถิติ GC และไฟล์ CSV และครีเอเตอร์จะไม่เห็นในประวัติ กดดึงกลับเพื่อคืนรายการพร้อมสถานะเดิม</p>
+      <div class="table-wrap"><table class="tbl" id="trashTable">
+        <thead><tr><th>ลบเมื่อ</th><th>ลบโดย</th><th>ช่อง</th><th>สินค้า</th><th>Gen code</th><th><span class="sr">ดึงกลับ</span></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </details>
+
+    <div class="admin-grid" id="adminGrid">
+      <section>
+        <h2>ครีเอเตอร์</h2>
+        <div class="table-wrap">
+          <table class="tbl" id="creatorTable">
+            <thead><tr><th>ช่อง</th><th>ส่งทั้งหมด</th><th>ยิงแอดแล้ว</th><th>GC</th><th>Extra Com</th><th>ส่งล่าสุด</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="manageBox">
+        <h2>GC Score</h2>
+        <label class="gcswitch" for="gcVisible"><input type="checkbox" id="gcVisible"><span class="gcswitch__track" aria-hidden="true"></span>
+          <span><b id="gcVisibleLabel">ครีเอเตอร์ยังไม่เห็น GC Score</b><small>เปิดเมื่อพร้อมประกาศแคมเปญ ระหว่างปิด แอดมินยังติ๊กยอดขายและดูคะแนนได้ตามปกติ</small></span></label>
+        <h2 class="mt">สินค้า</h2>
+        <ul class="plist" id="productList"></ul>
+        <div class="padd">
+          <label class="pimg"><span id="pimgView">+ รูป</span><input type="file" id="imgFile" accept="image/*" class="sr" aria-label="เลือกรูปสินค้า"></label>
+          <input id="newProduct" type="text" placeholder="ชื่อสินค้า" aria-label="ชื่อสินค้าใหม่" maxlength="80">
+          <button type="button" class="btn btn--ghost" id="addProduct">เพิ่มสินค้า</button>
+        </div>
+        <p class="hint">แตะช่อง + รูป เพื่อเลือกรูปสินค้า หรือคัดลอกรูปแล้ววางในช่องชื่อสินค้า</p>
+        <h2 class="mt">แบรนด์</h2>
+        <div class="padd">
+          <label class="pimg"><span id="logoView">+ โลโก้</span><input type="file" id="logoFile" accept="image/*" class="sr" aria-label="เลือกโลโก้แบรนด์"></label>
+          <input id="brandInput" type="text" placeholder="ชื่อที่แสดงบนหัวเว็บ" aria-label="ชื่อแบรนด์" maxlength="60">
+          <button type="button" class="btn btn--ghost" id="saveBrand">บันทึกชื่อ</button>
+        </div>
+        <p class="hint">แตะช่อง + โลโก้ เพื่อเลือกรูป โลโก้จะแสดงข้างชื่อบนหัวเว็บ <button type="button" class="btn-mini" id="removeLogo" hidden>ลบโลโก้</button></p>
+        <h2 class="mt">ภาพแคมเปญ</h2>
+        <ul class="plist" id="bannerList"></ul>
+        <div class="inline-form">
+          <input id="bannerName" type="text" placeholder="ชื่อแคมเปญ" aria-label="ชื่อแคมเปญ" maxlength="60">
+          <label class="btn btn--ghost upl">อัปโหลดภาพ<input type="file" id="bannerFile" accept="image/*" class="sr" aria-label="อัปโหลดภาพแคมเปญ"></label>
+        </div>
+        <p class="hint">ภาพจะแสดงใต้โลโก้ในหน้าของครีเอเตอร์ แนะนำขนาด 1200 × 480 พิกเซล ภาพสัดส่วนอื่นจะถูกตัดขอบบนล่างหรือซ้ายขวาให้พอดี ใส่ได้สูงสุด 5 ภาพ</p>
+      </section>
+    </div>
+
+    <section id="usersBox" class="mt" hidden>
+      <h2>ผู้ใช้และสิทธิ์</h2>
+      <ul class="roles">
+        <li><b>ครีเอเตอร์</b> ส่งโค้ดและดูประวัติของตัวเอง</li>
+        <li><b>แอดมิน</b> ดูโค้ดทั้งหมด เปลี่ยนสถานะ ใส่หมายเหตุ และดาวน์โหลด CSV</li>
+        <li><b>เจ้าของ</b> ทำได้ทุกอย่าง รวมถึงแก้สินค้า แบรนด์ ภาพแคมเปญ และกำหนดสิทธิ์</li>
+      </ul>
+      <div class="inline-form">
+        <input id="uq" type="search" placeholder="ค้นหาชื่อ LINE หรือชื่อช่อง" aria-label="ค้นหาผู้ใช้">
+        <select id="urole" aria-label="กรองตามสิทธิ์" style="width:auto">
+          <option value="all">ทุกสิทธิ์</option>
+          <option value="owner">เจ้าของ</option>
+          <option value="admin">แอดมิน</option>
+          <option value="creator">ครีเอเตอร์</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl" id="userTable">
+          <thead><tr><th>ชื่อ LINE</th><th>ช่อง TikTok</th><th>เข้าใช้ล่าสุด</th><th>สิทธิ์</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">คนที่จะเป็นแอดมินต้องเข้าสู่ระบบด้วย LINE หนึ่งครั้งก่อน ชื่อจึงจะขึ้นในรายการนี้</p>
+    </section>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script>
+/* LINE Login + Supabase connector.
+   Runs only when the page is opened outside claude.ai (for example on GitHub Pages).
+   It signs the visitor in with LINE, then talks to the "gencode" Edge Function.
+   Every permission check happens on the server; this file only shows what the server returns. */
+(function () {
+  'use strict';
+  if (window.claude && typeof window.claude.use === 'function') return;
+
+  var CFG = window.GENCODE_CONFIG || {};
+  var API = String(CFG.apiUrl || '').trim();
+  var KEY = String(CFG.supabaseKey || '').trim();
+  var TOKEN_KEY = 'drname-gencode-session', OAUTH_KEY = 'drname-gencode-oauth', BRAND_KEY = 'drname-gencode-brand';
+  var LINE_AUTHORIZE = 'https://access.line.me/oauth2/v2.1/authorize';
+
+  /* ---------- small storage helper (some in-app browsers block localStorage) ---------- */
+  var memory = {};
+  function sget(k) {
+    try { var v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+    try { var w = window.sessionStorage.getItem(k); if (w !== null) return w; } catch (e2) {}
+    return Object.prototype.hasOwnProperty.call(memory, k) ? memory[k] : null;
+  }
+  function sset(k, v) {
+    memory[k] = v;
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+    try { window.sessionStorage.setItem(k, v); } catch (e2) {}
+  }
+  function sdel(k) {
+    delete memory[k];
+    try { window.localStorage.removeItem(k); } catch (e) {}
+    try { window.sessionStorage.removeItem(k); } catch (e2) {}
+  }
+
+  var token = sget(TOKEN_KEY) || '';
+  var me = null, startRole = null, channelId = '';
+  var have = {};
+  var cache = { catalog: null, mine: [], all: null, users: null, pop: {} };
+  var store = {}, names = {}, subs = [];
+  var busy = false, lastTick = 0;
+  var resolveReady;
+  var ready = new Promise(function (r) { resolveReady = r; });
+
+  /* ---------- server calls ---------- */
+  function call(action, payload, withToken) {
+    var headers = { 'Content-Type': 'application/json' };
+    if (KEY) { headers.apikey = KEY; headers.Authorization = 'Bearer ' + KEY; }
+    return fetch(API, {
+      method: 'POST', headers: headers, cache: 'no-store',
+      body: JSON.stringify({ action: action, token: withToken === false ? '' : token, payload: payload || {} })
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var j = null;
+        try { j = JSON.parse(text); } catch (e) { j = null; }
+        if (j && typeof j.ok === 'boolean') return j;
+        if (res.status === 401 || res.status === 403) {
+          throw { code: 'gateway', userMessage: 'เซิร์ฟเวอร์ปฏิเสธการเชื่อมต่อ (' + res.status + ') เจ้าของระบบต้องตรวจค่า supabaseKey ในไฟล์ config.js หรือปิด Verify JWT ของฟังก์ชัน gencode' };
+        }
+        if (res.status === 404) throw { code: 'gateway', userMessage: 'ไม่พบฟังก์ชัน gencode เจ้าของระบบต้องตรวจค่า apiUrl ในไฟล์ config.js' };
+        throw { code: 'server', userMessage: 'เซิร์ฟเวอร์ตอบกลับผิดปกติ (' + res.status + ') ลองใหม่อีกครั้ง' };
+      });
+    }, function () {
+      throw { code: 'network', userMessage: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง' };
+    }).then(function (j) {
+      if (j.ok) return j;
+      if (j.code === 'unauthenticated' && withToken !== false) { sdel(TOKEN_KEY); token = ''; }
+      throw { code: j.code || 'server', userMessage: j.message || '' };
+    });
+  }
+
+  /* ---------- local copy of what the server allowed this person to see ---------- */
+  function clipDoc(c) {
+    return { code: c.code, productId: c.product_id || '', productName: c.product_name, url: c.url, handle: c.handle,
+      days: c.days, submittedAt: c.submitted_at, expiresAt: c.expires_at, status: c.status, usedAt: c.used_at || null, note: c.note || '', hasSale: c.has_sale === true,
+      deletedAt: c.deleted_at || null, deletedBy: c.deleted_by || '' };
+  }
+  function rebuild() {
+    var s = {};
+    var cat = cache.catalog || { brand: {}, products: [], banners: [] };
+    (cat.products || []).forEach(function (p) { s['products/' + p.id] = { name: p.name, image: p.image || '', active: p.active !== false, createdAt: p.created_at }; });
+    (cat.banners || []).forEach(function (b) { s['settings/brand/banners/' + b.id] = { name: b.name || '', image: b.image, active: b.active !== false, createdAt: b.created_at }; });
+    var brand = cat.brand || {};
+    s['settings/brand'] = { name: brand.name || '', logo: brand.logo || '' };
+    s['stats/popular'] = cache.pop || {};
+    s['settings/gc'] = { visible: !!(cat.gc && cat.gc.visible === true) };
+    try { sset(BRAND_KEY, JSON.stringify(s['settings/brand'])); } catch (e) {}
+
+    var clips = cache.all ? (cache.all.clips || []) : (cache.mine || []);
+    clips.forEach(function (c) {
+      var path = 'submissions/' + c.user_id;
+      if (!s[path]) s[path] = { handle: c.handle, clips: {} };
+      s[path].clips[c.id] = clipDoc(c);
+    });
+    if (me) {
+      var own = 'submissions/' + me.id;
+      if (!s[own] && (me.handle || (cache.mine || []).length)) {
+        s[own] = { handle: me.handle || '', clips: {} };
+        (cache.mine || []).forEach(function (c) { s[own].clips[c.id] = clipDoc(c); });
+      }
+      if (s[own] && me.handle) s[own].handle = me.handle;
+    }
+    (cache.users || []).forEach(function (u) {
+      s['users/' + u.id] = { name: u.name || '', picture: u.picture || '', role: u.role, handle: u.handle || '', createdAt: u.created_at, lastLoginAt: u.last_login_at };
+    });
+    names = (cache.all && cache.all.names) ? cache.all.names : {};
+    store = s;
+  }
+  function notify() { subs.slice().forEach(function (f) { setTimeout(f, 0); }); }
+
+  function applyState(j) {
+    var changed = false;
+    if (!me || me.role !== j.me.role || me.handle !== j.me.handle || me.name !== j.me.name) changed = true;
+    me = j.me;
+    if (j.catalog) { cache.catalog = j.catalog; have.catalog = j.v_catalog; changed = true; }
+    if (j.mine) { cache.mine = j.mine; have.mine = j.v_mine; changed = true; }
+    if (j.all) { cache.all = j.all; have.all = j.v_all; changed = true; }
+    if (j.users) { cache.users = j.users; have.users = j.v_users; changed = true; }
+    if (j.pop) { cache.pop = j.pop; have.pop = j.v_pop; changed = true; }
+    if (startRole !== null && me.role !== startRole) { window.location.reload(); return; }
+    if (changed) { rebuild(); notify(); }
+  }
+  function refresh() {
+    return call('state', { have: have }).then(applyState);
+  }
+  function tick() {
+    if (busy || document.hidden || !token) return;
+    busy = true; lastTick = Date.now();
+    refresh().catch(function (e) {
+      if (e && e.code === 'unauthenticated') window.location.reload();
+    }).then(function () { busy = false; });
+  }
+
+  /* ---------- database-shaped interface the page already knows how to use ---------- */
+  function copy(v) { return JSON.parse(JSON.stringify(v)); }
+  function docSnap(path) {
+    var v = store[path];
+    return { id: path.split('/').pop(), exists: v !== undefined, data: function () { return v === undefined ? undefined : copy(v); },
+      metadata: { fromCache: false, hasPendingWrites: false } };
+  }
+  function listen(make, next) {
+    var live = true, f = function () { if (live) next(make()); };
+    subs.push(f); setTimeout(f, 0);
+    return function () { live = false; var i = subs.indexOf(f); if (i >= 0) subs.splice(i, 1); };
+  }
+  function pick(d, keys) { var o = {}; keys.forEach(function (k) { if (d && d[k] !== undefined) o[k] = d[k]; }); return o; }
+  function unsupported() { return Promise.reject({ code: 'unsupported', userMessage: 'หน้าเว็บเวอร์ชันนี้ยังไม่รองรับคำสั่งนี้' }); }
+  function done(p) {
+    return p.then(function (r) {
+      return refresh().catch(function () {}).then(function () { return r; });
+    }, function (e) {
+      if (e && e.code === 'unauthenticated') { setTimeout(function () { window.location.reload(); }, 1200); }
+      throw e;
+    });
+  }
+
+  function write(path, op, data) {
+    var seg = path.split('/');
+    data = data || {};
+    if (seg[0] === 'submissions' && seg.length === 2) {
+      if (op === 'delete' || !data.clips || typeof data.clips !== 'object') return unsupported();
+      if (data.handle !== undefined) {
+        if (!me || seg[1] !== me.id) return unsupported();
+        return done(call('submit', { handle: data.handle, clips: Object.keys(data.clips).map(function (k) {
+          var c = data.clips[k] || {};
+          return { code: c.code, product_id: c.productId, url: c.url, days: c.days };
+        }) }));
+      }
+      var ids = Object.keys(data.clips), chain = Promise.resolve();
+      ids.forEach(function (id) {
+        if (data.clips[id] && data.clips[id].deletedAt !== undefined) {
+          var del = !!data.clips[id].deletedAt;
+          chain = chain.then(function () { return call(del ? 'clip_delete' : 'clip_restore', { id: id }); });
+          return;
+        }
+        var patch = Object.assign({ id: id }, pick(data.clips[id], ['status', 'note']));
+        if (data.clips[id] && data.clips[id].hasSale !== undefined) patch.has_sale = !!data.clips[id].hasSale;
+        chain = chain.then(function () { return call('clip_update', patch); });
+      });
+      return done(chain);
+    }
+    if (seg[0] === 'products' && seg.length === 2) {
+      if (op === 'set') return done(call('product_add', pick(data, ['name', 'image'])));
+      if (op === 'update') return done(call('product_update', Object.assign({ id: seg[1] }, pick(data, ['name', 'image', 'active']))));
+      return unsupported();
+    }
+    if (path === 'settings/gc') {
+      if (op === 'delete') return unsupported();
+      return done(call('gc_set', { visible: data.visible === true }));
+    }
+    if (path === 'settings/brand') {
+      if (op === 'delete') return unsupported();
+      return done(call('brand_set', { name: data.name !== undefined ? data.name : (store[path] || {}).name, logo: data.logo !== undefined ? data.logo : (store[path] || {}).logo }));
+    }
+    if (seg[0] === 'settings' && seg[1] === 'brand' && seg[2] === 'banners' && seg.length === 4) {
+      if (op === 'set') return done(call('banner_add', pick(data, ['name', 'image'])));
+      if (op === 'update') return done(call('banner_update', Object.assign({ id: seg[3] }, pick(data, ['name', 'image', 'active']))));
+      return done(call('banner_delete', { id: seg[3] }));
+    }
+    if (seg[0] === 'users' && seg.length === 2 && op === 'update' && data.role) {
+      return done(call('user_role', { id: seg[1], role: data.role }));
+    }
+    return unsupported();
+  }
+
+  function doc(path, isNew) {
+    return {
+      id: path.split('/').pop(), path: path,
+      get: function () { return Promise.resolve(docSnap(path)); },
+      set: function (d) { return write(path, 'set', d).then(function () {}); },
+      update: function (d) {
+        if (store[path] === undefined && !isNew) return Promise.reject({ code: 'invalid_argument', userMessage: 'ไม่พบรายการนี้ ลองเปิดหน้าใหม่' });
+        return write(path, 'update', d).then(function () {});
+      },
+      delete: function () { return write(path, 'delete').then(function () {}); },
+      onSnapshot: function (next) { return listen(function () { return docSnap(path); }, next); },
+      collection: function (sub) { return collection(path + '/' + sub); }
+    };
+  }
+  function collection(path) {
+    var depth = path.split('/').length + 1;
+    function snap() {
+      var docs = Object.keys(store).filter(function (k) { return k.indexOf(path + '/') === 0 && k.split('/').length === depth; }).sort().map(docSnap);
+      return { docs: docs, size: docs.length, empty: !docs.length, docChanges: function () { return []; }, metadata: { fromCache: false, hasPendingWrites: false } };
+    }
+    return {
+      path: path,
+      doc: function (id) { return doc(path + '/' + (id || 'new'), !id); },
+      add: function (d) { return write(path + '/new', 'set', d).then(function (r) { return doc(path + '/' + ((r && r.id) || 'new')); }); },
+      get: function () { return Promise.resolve(snap()); },
+      onSnapshot: function (next) { return listen(snap, next); }
+    };
+  }
+
+  function viewer() {
+    return { id: me.id, name: me.name || '', avatarUrl: me.picture || '', color: '#66C4C4', email: null,
+      role: me.role, isOwner: me.role === 'owner', canEdit: me.role === 'owner' || me.role === 'admin' };
+  }
+  var caps = {
+    db: { doc: function (p) { return doc(p); }, collection: collection },
+    user: {
+      me: function () { return Promise.resolve(viewer()); },
+      id: function () { return Promise.resolve(me.id); },
+      isOwner: function () { return Promise.resolve(me.role === 'owner'); },
+      canEdit: function () { return Promise.resolve(me.role === 'owner' || me.role === 'admin'); },
+      can: function () { return Promise.resolve(null); },
+      profiles: function (ids) {
+        var out = {};
+        [].concat(ids || []).forEach(function (i) {
+          out[i] = { id: i, name: (i === me.id ? me.name : names[i]) || '', avatarUrl: '', color: '#66C4C4', email: null, isMe: i === me.id, guest: false };
+        });
+        return Promise.resolve(out);
+      }
+    },
+    downloads: {
+      save: function (req) {
+        try {
+          var blob = req.data instanceof Blob ? req.data : new Blob([req.data], { type: 'text/csv;charset=utf-8' });
+          var a = document.createElement('a'), url = URL.createObjectURL(blob);
+          a.href = url; a.download = req.filename || 'download.csv';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          return Promise.resolve({ status: 'saved' });
+        } catch (e) { return Promise.reject({ code: 'unavailable', message: String(e) }); }
+      }
+    },
+    account: {
+      logout: function () {
+        var finish = function () { sdel(TOKEN_KEY); token = ''; window.location.reload(); };
+        call('logout').then(finish, finish);
+      }
+    }
+  };
+  window.claude = { use: function (name) { return ready.then(function () { return caps[name] || null; }); } };
+
+  /* ---------- sign-in screen ---------- */
+  var ui = null;
+  function buildUi() {
+    if (ui) return ui;
+    var style = document.createElement('style');
+    style.textContent =
+      '.gclogin{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}' +
+      '.gclogin__card{width:100%;max-width:380px;background:var(--surface);border-radius:18px;overflow:hidden;text-align:center}' +
+      '.gclogin__band{height:14px;background:linear-gradient(var(--band) 0 50%,var(--band-line) 50% 78%,var(--sun-line) 78% 100%)}' +
+      '.gclogin__body{padding:26px 22px 24px}' +
+      '.gclogin__logo{height:56px;width:auto;max-width:200px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;margin:0 auto 12px;display:block}' +
+      '.gclogin__brand{font-size:1.35rem;line-height:1.35;font-weight:700;margin:0}' +
+      '.gclogin__lede{color:var(--ink-2);margin:8px 0 20px}' +
+      '.gclogin__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:12px;background:#06C755;color:#04210F;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}' +
+      '.gclogin__btn:disabled{opacity:.6;cursor:progress}' +
+      '.gclogin__msg{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font-weight:500;text-align:left}' +
+      '.gclogin__fine{margin:16px 0 0;font-size:.82rem;color:var(--ink-3)}';
+    document.head.appendChild(style);
+
+    var root = document.createElement('div'); root.className = 'gclogin'; root.id = 'gcLogin';
+    var card = document.createElement('div'); card.className = 'gclogin__card';
+    var band = document.createElement('div'); band.className = 'gclogin__band';
+    var body = document.createElement('div'); body.className = 'gclogin__body';
+    var logo = document.createElement('img'); logo.className = 'gclogin__logo'; logo.alt = ''; logo.hidden = true;
+    var brand = document.createElement('h1'); brand.className = 'gclogin__brand'; brand.textContent = 'Dr.Name ระบบส่ง Gen code';
+    var lede = document.createElement('p'); lede.className = 'gclogin__lede'; lede.textContent = 'เข้าสู่ระบบด้วย LINE เพื่อส่ง Gen code และดูประวัติของคุณ';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gclogin__btn'; btn.textContent = 'เข้าสู่ระบบด้วย LINE';
+    var msg = document.createElement('p'); msg.className = 'gclogin__msg'; msg.setAttribute('role', 'alert'); msg.hidden = true;
+    var fine = document.createElement('p'); fine.className = 'gclogin__fine'; fine.textContent = 'ระบบใช้เฉพาะชื่อและรูปโปรไฟล์ LINE ของคุณเพื่อระบุตัวตน และจำการเข้าสู่ระบบในเครื่องนี้ไว้ 30 วัน';
+    body.appendChild(logo); body.appendChild(brand); body.appendChild(lede); body.appendChild(btn); body.appendChild(msg); body.appendChild(fine);
+    card.appendChild(band); card.appendChild(body); root.appendChild(card);
+    (document.body || document.documentElement).appendChild(root);
+    btn.addEventListener('click', startLogin);
+    ui = { root: root, logo: logo, brand: brand, lede: lede, btn: btn, msg: msg, fine: fine };
+    try { paintBrand(JSON.parse(sget(BRAND_KEY) || 'null')); } catch (e) {}
+    return ui;
+  }
+  function safeLogo(s) {
+    return (typeof s === 'string' && s.length < 200000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s)) ? s : '';
+  }
+  function paintBrand(b) {
+    if (!ui || !b) return;
+    if (b.name) { ui.brand.textContent = String(b.name).slice(0, 60); document.title = ui.brand.textContent; }
+    var lg = safeLogo(b.logo);
+    if (lg) { ui.logo.src = lg; ui.logo.alt = 'โลโก้ ' + ui.brand.textContent; ui.logo.hidden = false; }
+  }
+  function say(text) { buildUi(); ui.msg.textContent = text || ''; ui.msg.hidden = !text; }
+  function setBusy(label) { buildUi(); ui.btn.disabled = !!label; ui.btn.textContent = label || 'เข้าสู่ระบบด้วย LINE'; }
+  function hideUi() { if (ui) { ui.root.remove(); ui = null; } }
+
+  function showLogin(message) {
+    buildUi();
+    say(message || '');
+    setBusy('กำลังเตรียมหน้าเข้าสู่ระบบ…');
+    call('public', {}, false).then(function (j) {
+      channelId = String(j.line_channel_id || '');
+      paintBrand(j.brand || {});
+      if (j.brand) sset(BRAND_KEY, JSON.stringify({ name: j.brand.name || '', logo: j.brand.logo || '' }));
+      if (!/^\d{6,20}$/.test(channelId)) { ui.btn.hidden = true; say('ระบบยังไม่ได้ตั้งค่า LINE_CHANNEL_ID ใน Supabase เจ้าของระบบต้องตั้งค่าก่อนจึงจะเข้าสู่ระบบได้'); return; }
+      setBusy('');
+    }, function (e) {
+      ui.btn.hidden = true;
+      say((e && e.userMessage) || 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองเปิดหน้านี้ใหม่อีกครั้ง');
+    });
+  }
+
+  function rand() {
+    var a = new Uint8Array(24);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function redirectUri() { return window.location.origin + window.location.pathname.replace(/index\.html$/, ''); }
+  function startLogin() {
+    if (!channelId) return;
+    var state = rand(), nonce = rand(), redirect = redirectUri();
+    sset(OAUTH_KEY, JSON.stringify({ state: state, nonce: nonce, redirect: redirect, t: Date.now() }));
+    setBusy('กำลังไปที่ LINE…');
+    var q = { response_type: 'code', client_id: channelId, redirect_uri: redirect, state: state, scope: 'profile openid', nonce: nonce };
+    window.location.assign(LINE_AUTHORIZE + '?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&'));
+  }
+
+  function enter() {
+    return call('state', { have: {} }).then(function (j) {
+      applyState(j);
+      startRole = me.role;
+      hideUi();
+      resolveReady(true);
+      lastTick = Date.now();
+      setInterval(tick, (me.role === 'creator') ? 60000 : 20000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - lastTick > 5000) tick(); });
+    });
+  }
+
+  function boot() {
+    if (!/^https:\/\/[^\s]+$/.test(API)) {
+      buildUi(); ui.btn.hidden = true;
+      say('ระบบยังไม่ได้ตั้งค่า เจ้าของระบบต้องใส่ค่า apiUrl ในไฟล์ config.js ก่อน');
+      return;
+    }
+    var q = new URLSearchParams(window.location.search);
+    var hasCallback = (q.get('code') && q.get('state')) || q.get('error');
+    if (hasCallback) {
+      var saved = null;
+      try { saved = JSON.parse(sget(OAUTH_KEY) || 'null'); } catch (e) { saved = null; }
+      sdel(OAUTH_KEY);
+      try { window.history.replaceState(null, '', window.location.pathname); } catch (e2) {}
+      if (q.get('error')) {
+        showLogin(/access_denied/i.test(q.get('error')) ? 'คุณยกเลิกการเข้าสู่ระบบ กดปุ่มด้านบนเพื่อลองอีกครั้ง' : 'LINE แจ้งข้อผิดพลาด ลองกดเข้าสู่ระบบอีกครั้ง');
+        return;
+      }
+      if (!saved || saved.state !== q.get('state') || !(Date.now() - saved.t < 15 * 60 * 1000)) {
+        showLogin('การเข้าสู่ระบบครั้งนี้ใช้ไม่ได้แล้ว กดเข้าสู่ระบบอีกครั้ง ถ้ายังไม่ได้ ให้เปิดลิงก์นี้ในเบราว์เซอร์หลักของเครื่อง');
+        return;
+      }
+      buildUi(); setBusy('กำลังเข้าสู่ระบบ…');
+      call('login', { code: q.get('code'), redirect_uri: saved.redirect, nonce: saved.nonce }, false).then(function (j) {
+        token = j.token; sset(TOKEN_KEY, token);
+        return enter();
+      }).catch(function (e) {
+        sdel(TOKEN_KEY); token = '';
+        showLogin((e && e.userMessage) || 'เข้าสู่ระบบไม่สำเร็จ ลองอีกครั้ง');
+      });
+      return;
+    }
+    if (token) {
+      enter().catch(function (e) {
+        if (e && (e.code === 'network' || e.code === 'server' || e.code === 'gateway')) {
+          buildUi(); ui.btn.hidden = true;
+          say((e.userMessage || 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้') + ' แล้วเปิดหน้านี้ใหม่');
+          return;
+        }
+        showLogin(e && e.code === 'unauthenticated' ? 'การเข้าสู่ระบบหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง' : ((e && e.userMessage) || ''));
+      });
+      return;
+    }
+    showLogin('');
+  }
+
+  if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DAY = 86400000;
+  var PERIODS = [7, 30, 60, 180, 365];
+  var SOON_DAYS = 3;
+  var MAX_ROWS = 400;
+  var DEFAULT_BRAND = 'Dr.Name ระบบส่ง Gen code';
+  var STATUS_LABEL = { new: 'รอยิงแอด', used: 'ยิงแอดแล้ว', expired: 'หมดอายุ', invalid: 'ใช้ไม่ได้' };
+  var GC_TIERS = [{ gc: 100, extra: 3 }, { gc: 500, extra: 5 }];
+  function isGc(c) { return c.status === 'used' && !!c.hasSale; }
+  function gcTier(n) { var t = null; GC_TIERS.forEach(function (x) { if (n >= x.gc) t = x; }); return t; }
+  function gcNext(n) { for (var i = 0; i < GC_TIERS.length; i++) if (n < GC_TIERS[i].gc) return GC_TIERS[i]; return null; }
+  function fmtNum(n) { try { return Number(n).toLocaleString('th-TH'); } catch (e) { return String(n); } }
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function rid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function newClip() { return { key: rid(), code: '', productId: '', url: '', days: '' }; }
+  function cleanCode(s) { return String(s || '').replace(/\s+/g, ''); }
+  function normHandle(s) { return String(s || '').trim().replace(/^@+/, ''); }
+  function validUrl(u) {
+    try {
+      var x = new URL(String(u).trim());
+      return x.protocol === 'https:' && (x.hostname === 'tiktok.com' || /\.tiktok\.com$/.test(x.hostname));
+    } catch (e) { return false; }
+  }
+  function safeImg(s) {
+    return (typeof s === 'string' && s.length < 200000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s)) ? s : '';
+  }
+  function thumb(p, cls) {
+    var c = 'thumb' + (cls ? ' ' + cls : '');
+    return p && p.image ? '<img class="' + c + '" src="' + esc(p.image) + '" alt="">' : '<span class="' + c + ' thumb--none" aria-hidden="true"></span>';
+  }
+  function fileToThumb(file, logo) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//.test(file.type)) { reject(new Error('type')); return; }
+      var fr = new FileReader();
+      fr.onerror = function () { reject(new Error('read')); };
+      fr.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error('decode')); };
+        img.onload = function () {
+          var size = 240, w = img.naturalWidth, h = img.naturalHeight;
+          if (!w || !h) { reject(new Error('decode')); return; }
+          if (logo) {
+            var m = Math.min(1, 240 / Math.max(w, h)), lw = Math.max(1, Math.round(w * m)), lh = Math.max(1, Math.round(h * m));
+            var lc = document.createElement('canvas'); lc.width = lw; lc.height = lh;
+            var lx = lc.getContext('2d');
+            lx.drawImage(img, 0, 0, lw, lh);
+            var png = safeImg(lc.toDataURL('image/png'));
+            if (png && png.length < 150000) { resolve(png); return; }
+            lx.globalCompositeOperation = 'destination-over';
+            lx.fillStyle = '#ffffff'; lx.fillRect(0, 0, lw, lh);
+            var jpg = safeImg(lc.toDataURL('image/jpeg', 0.85));
+            if (jpg) resolve(jpg); else reject(new Error('encode'));
+            return;
+          }
+          var cv = document.createElement('canvas'); cv.width = size; cv.height = size;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+          var k = Math.min(size / w, size / h), dw = w * k, dh = h * k;
+          ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+          var out = safeImg(cv.toDataURL('image/jpeg', 0.82));
+          if (out) resolve(out); else reject(new Error('encode'));
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  function fileToCover(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//.test(file.type)) { reject(new Error('type')); return; }
+      var fr = new FileReader();
+      fr.onerror = function () { reject(new Error('read')); };
+      fr.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error('decode')); };
+        img.onload = function () {
+          var w = img.naturalWidth, h = img.naturalHeight, R = 2.5;
+          if (!w || !h) { reject(new Error('decode')); return; }
+          var sw = w, sh = w / R;
+          if (sh > h) { sh = h; sw = h * R; }
+          var sx = (w - sw) / 2, sy = (h - sh) / 2;
+          var widths = [1200, 960, 800, 640];
+          for (var i = 0; i < widths.length; i++) {
+            var cw = Math.max(2, Math.min(widths[i], Math.round(sw)));
+            var cv = document.createElement('canvas'); cv.width = cw; cv.height = Math.max(1, Math.round(cw / R));
+            var ctx = cv.getContext('2d');
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+            for (var q = 0.86; q >= 0.5; q -= 0.09) {
+              var out = cv.toDataURL('image/jpeg', q);
+              if (out.length < 185000 && safeImg(out)) { resolve(out); return; }
+            }
+          }
+          reject(new Error('size'));
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  function fmtDate(ms) {
+    if (!ms) return '-';
+    try { return new Date(ms).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }); }
+    catch (e) { return new Date(ms).toISOString().slice(0, 10); }
+  }
+  function statusOf(c, now) {
+    if (c.status === 'used') return 'used';
+    if (c.status === 'invalid') return 'invalid';
+    if (c.expiresAt && c.expiresAt < now) return 'expired';
+    return 'new';
+  }
+  function daysLeft(c, now) { return Math.ceil((c.expiresAt - now) / DAY); }
+  function isSoon(c, now) { return statusOf(c, now) === 'new' && daysLeft(c, now) <= SOON_DAYS; }
+  function expiryText(c, now) {
+    var st = statusOf(c, now);
+    if (st === 'expired') return 'หมดอายุเมื่อ ' + fmtDate(c.expiresAt);
+    if (st !== 'new') return '';
+    var d = daysLeft(c, now);
+    return d <= 1 ? 'หมดอายุภายในวันนี้' : 'เหลืออีก ' + d + ' วัน';
+  }
+  function normClip(c) {
+    return {
+      code: String(c.code || ''), productId: String(c.productId || ''), productName: String(c.productName || ''),
+      url: String(c.url || ''), handle: String(c.handle || ''), days: Number(c.days) || 0,
+      submittedAt: Number(c.submittedAt) || 0, expiresAt: Number(c.expiresAt) || 0,
+      status: String(c.status || 'new'), usedAt: Number(c.usedAt) || 0, note: String(c.note || ''), hasSale: c.hasSale === true,
+      deletedAt: Number(c.deletedAt) || 0, deletedBy: String(c.deletedBy || '')
+    };
+  }
+
+  var S = {
+    db: null, user: null, downloads: null, account: null, uid: null, isAdmin: false, canManage: false, locked: true,
+    users: [], userFilter: { q: '', role: 'all' },
+    products: [], productsLoaded: false,
+    mine: null,
+    all: [], names: {},
+    brand: { name: '', logo: '' }, banners: [], editing: null, gcVisible: false, popular: null,
+    draft: [newClip()], handleTouched: false, openPicker: null, newImg: '',
+    filter: { status: 'all', product: 'all', q: '' },
+    saving: false, adminPending: false, tab: 'send'
+  };
+
+  var queues = {};
+  function enqueue(path, fn) {
+    var p = (queues[path] || Promise.resolve()).then(fn, fn);
+    queues[path] = p.catch(function () {});
+    return p;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2800);
+  }
+  function notice(msg) {
+    var n = $('#notice');
+    if (!msg) { n.hidden = true; return; }
+    n.textContent = msg; n.hidden = false;
+  }
+  function writeErrorMessage(e) {
+    var code = e && e.code;
+    if (e && typeof e.userMessage === 'string' && e.userMessage) return e.userMessage;
+    if (code === 'invalid_argument') return 'บัญชีนี้ยังไม่มีสิทธิ์บันทึก ขอสิทธิ์ Contributor จากเจ้าของหน้านี้';
+    if (code === 'quota_exceeded') return 'พื้นที่เก็บข้อมูลเต็ม แจ้งแอดมินให้ลบข้อมูลเก่าก่อน';
+    if (code === 'resource_exhausted') return 'ส่งถี่เกินไป รอสักครู่แล้วลองใหม่';
+    if (code === 'revoked' || code === 'not_granted') return 'สิทธิ์เข้าถึงหน้านี้เปลี่ยนไป เปิดหน้าใหม่อีกครั้ง';
+    return 'บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง';
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(name) {
+    S.tab = name;
+    ['send', 'history', 'score', 'admin'].forEach(function (t) {
+      $('#tab-' + t).hidden = t !== name;
+      $('#tabbtn-' + t).setAttribute('aria-selected', t === name ? 'true' : 'false');
+    });
+    $('#main').classList.toggle('wide', name === 'admin');
+    if (name === 'admin') renderAdmin();
+    if (name === 'history') renderHistory();
+    if (name === 'score') renderScore();
+    renderCover();
+  }
+
+  /* ---------- creator form ---------- */
+  function activeProducts() { return S.products.filter(function (p) { return p.active; }); }
+  function popularity() {
+    if (S.popular) return S.popular;
+    var m = {};
+    S.all.forEach(function (d) { Object.keys(d.clips || {}).forEach(function (k) { var c = d.clips[k]; if (c && c.productId && !c.deletedAt) m[c.productId] = (m[c.productId] || 0) + 1; }); });
+    return m;
+  }
+  function rankedProducts() {
+    var pop = popularity();
+    return activeProducts().map(function (p, i) { return { p: p, n: Number(pop[p.id]) || 0, i: i }; })
+      .sort(function (a, b) { return (b.n - a.n) || (a.i - b.i); });
+  }
+  function productById(id) {
+    for (var i = 0; i < S.products.length; i++) if (S.products[i].id === id) return S.products[i];
+    return null;
+  }
+
+  function ticketHtml(c, i) {
+    var k = esc(c.key), n = i + 1;
+    var radios = PERIODS.map(function (d) {
+      return '<label><input type="radio" name="days-' + k + '" data-field="days" value="' + d + '"' +
+        (String(c.days) === String(d) ? ' checked' : '') + '><span>' + d + ' วัน</span></label>';
+    }).join('');
+    return '<article class="ticket" data-key="' + k + '">' +
+      '<div class="ticket__stub" aria-hidden="true"><span class="stub__cell"><span class="stub__label">คลิปที่</span><span class="stub__num">' + n + '</span></span></div>' +
+      '<div class="ticket__body">' +
+        '<h2 class="sr">คลิปที่ ' + n + '</h2>' +
+        (S.draft.length > 1 ? '<button type="button" class="ticket__remove" data-act="remove" aria-label="ลบคลิปที่ ' + n + '">ลบคลิปนี้</button>' : '') +
+        '<div class="field"><label for="code-' + k + '">รหัส Gen code</label>' +
+          '<textarea id="code-' + k + '" data-field="code" rows="2" placeholder="วางรหัสที่คัดลอกจาก TikTok" spellcheck="false" autocapitalize="off" autocomplete="off">' + esc(c.code) + '</textarea>' +
+          '<p class="err" id="err-code-' + k + '" hidden></p></div>' +
+        '<div class="field"><span class="lbl" id="plabel-' + k + '">สินค้าในคลิป</span>' +
+          '<div class="picker">' +
+            '<button type="button" class="picker__btn" id="productId-' + k + '" data-act="picker" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="plabel-' + k + ' productId-' + k + '"></button>' +
+            '<div class="picker__list" role="listbox" aria-labelledby="plabel-' + k + '" hidden></div>' +
+          '</div>' +
+          '<p class="err" id="err-productId-' + k + '" hidden></p></div>' +
+        '<div class="field"><label for="url-' + k + '">ลิงก์คลิป</label>' +
+          '<input id="url-' + k + '" type="url" inputmode="url" data-field="url" placeholder="https://www.tiktok.com/…" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(c.url) + '">' +
+          '<p class="err" id="err-url-' + k + '" hidden></p></div>' +
+        '<fieldset class="field"><legend>รหัสนี้อนุญาตกี่วัน</legend><div class="seg__opts">' + radios + '</div>' +
+          '<p class="hint">เลือกให้ตรงกับที่ตั้งไว้ตอนสร้างรหัสใน TikTok</p>' +
+          '<p class="err" id="err-days-' + k + '" hidden></p></fieldset>' +
+      '</div></article>';
+  }
+
+  function renderForm() {
+    $('#clips').innerHTML = S.draft.map(ticketHtml).join('');
+    refreshProductSelects();
+  }
+
+  function refreshProductSelects() {
+    var act = activeProducts();
+    var first = !S.productsLoaded ? 'กำลังโหลดสินค้า…' : (act.length ? 'เลือกสินค้า' : 'ยังไม่มีสินค้า');
+    $$('#clips .picker').forEach(function (pk) {
+      var key = pk.closest('.ticket').getAttribute('data-key');
+      var c = draftByKey(key);
+      if (!c) return;
+      if (c.productId && !act.some(function (p) { return p.id === c.productId; })) c.productId = '';
+      var btn = $('.picker__btn', pk), list = $('.picker__list', pk);
+      var sel = c.productId ? productById(c.productId) : null;
+      var open = S.openPicker === key && act.length > 0;
+      btn.disabled = !act.length;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.innerHTML = (sel ? thumb(sel) + '<span class="picker__name">' + esc(sel.name) + '</span>'
+        : '<span class="picker__name picker__name--empty">' + first + '</span>') + '<span class="picker__chev" aria-hidden="true"></span>';
+      list.hidden = !open;
+      list.innerHTML = rankedProducts().map(function (r, rank) {
+        var p = r.p;
+        return '<button type="button" role="option" class="picker__opt" data-pid="' + esc(p.id) + '" aria-selected="' + (p.id === c.productId) + '">' +
+          thumb(p, 'thumb--lg') + '<span>' + esc(p.name) + '</span></button>';
+      }).join('');
+    });
+    var hint = $('#prodHint');
+    if (S.productsLoaded && !act.length) {
+      hint.textContent = S.canManage
+        ? 'ยังไม่มีสินค้าให้เลือก เพิ่มสินค้าที่แท็บหลังบ้านก่อน'
+        : 'แบรนด์ยังไม่ได้เพิ่มสินค้า จึงยังส่งโค้ดไม่ได้ แจ้งแอดมินของแบรนด์';
+      hint.hidden = false;
+    } else { hint.hidden = true; }
+  }
+
+  function draftByKey(key) {
+    for (var i = 0; i < S.draft.length; i++) if (S.draft[i].key === key) return S.draft[i];
+    return null;
+  }
+
+  function clearErrors() {
+    $$('.err').forEach(function (e) { e.hidden = true; e.textContent = ''; });
+    $$('.is-bad').forEach(function (e) { e.classList.remove('is-bad'); });
+  }
+  function showError(errId, inputSel, msg) {
+    var e = document.getElementById(errId);
+    if (e) { e.textContent = msg; e.hidden = false; }
+    var inp = inputSel ? $(inputSel) : null;
+    if (inp) inp.classList.add('is-bad');
+    return inp;
+  }
+
+  function updateSaveBtn() {
+    var b = $('#saveBtn');
+    b.disabled = S.locked || S.saving;
+    b.textContent = S.saving ? 'กำลังบันทึก…' : 'บันทึกโค้ด';
+  }
+
+  function save() {
+    if (S.saving || S.locked) return;
+    clearErrors();
+    var firstBad = null;
+    function bad(errId, sel, msg) { var el = showError(errId, sel, msg); if (!firstBad) firstBad = el || document.getElementById(errId); }
+
+    var handle = normHandle($('#handle').value);
+    if (!handle) bad('err-handle', '#handle', 'กรอกชื่อช่อง TikTok เช่น @mychannel');
+    else if (!/^[A-Za-z0-9._]{2,24}$/.test(handle)) bad('err-handle', '#handle', 'ชื่อช่องใช้ได้เฉพาะ a-z ตัวเลข จุด และขีดล่าง ยาว 2 ถึง 24 ตัว');
+
+    var existing = {};
+    if (S.mine && S.mine.clips) Object.keys(S.mine.clips).forEach(function (k) {
+      var c = S.mine.clips[k]; if (c && c.code) existing[String(c.code)] = true;
+    });
+    var seen = {};
+    S.draft.forEach(function (c) {
+      var k = c.key, code = cleanCode(c.code);
+      if (!code) bad('err-code-' + k, '#code-' + k, 'วางรหัส Gen code ของคลิปนี้');
+      else if (/^https?:/i.test(code)) bad('err-code-' + k, '#code-' + k, 'ช่องนี้ต้องเป็นรหัส Gen code ไม่ใช่ลิงก์');
+      else if (code.length < 20) bad('err-code-' + k, '#code-' + k, 'รหัสสั้นเกินไป คัดลอกจาก TikTok ใหม่ให้ครบทั้งรหัส');
+      else if (code.length > 400) bad('err-code-' + k, '#code-' + k, 'รหัสยาวเกินไป ตรวจว่าวางเฉพาะรหัสเท่านั้น');
+      else if (existing[code]) bad('err-code-' + k, '#code-' + k, 'คุณเคยส่งรหัสนี้แล้ว ดูได้ที่ประวัติของฉัน');
+      else if (seen[code]) bad('err-code-' + k, '#code-' + k, 'รหัสนี้ซ้ำกับคลิปอื่นในฟอร์ม');
+      if (code) seen[code] = true;
+
+      var p = productById(c.productId);
+      if (!p || !p.active) bad('err-productId-' + k, '#productId-' + k, 'เลือกสินค้าที่อยู่ในคลิป');
+
+      var url = String(c.url || '').trim();
+      if (!url) bad('err-url-' + k, '#url-' + k, 'วางลิงก์ของคลิป');
+      else if (!validUrl(url)) bad('err-url-' + k, '#url-' + k, 'ลิงก์ต้องขึ้นต้นด้วย https:// และเป็นลิงก์จาก tiktok.com');
+
+      if (PERIODS.indexOf(Number(c.days)) < 0) bad('err-days-' + k, null, 'เลือกจำนวนวันที่อนุญาต');
+    });
+
+    if (firstBad) {
+      if (firstBad.focus && firstBad.tagName !== 'P') firstBad.focus();
+      firstBad.scrollIntoView({ block: 'center' });
+      return;
+    }
+
+    var now = Date.now(), map = {}, count = S.draft.length;
+    S.draft.forEach(function (c) {
+      var p = productById(c.productId), days = Number(c.days);
+      map[rid()] = {
+        code: cleanCode(c.code), productId: p.id, productName: p.name, url: String(c.url).trim(),
+        handle: handle, days: days, submittedAt: now, expiresAt: now + days * DAY,
+        status: 'new', usedAt: null, note: ''
+      };
+    });
+
+    S.saving = true; updateSaveBtn();
+    var path = 'submissions/' + S.uid;
+    var ref = S.db.doc(path);
+    enqueue(path, function () {
+      return ref.get().then(function (snap) {
+        if (snap.exists) return ref.update({ handle: handle, clips: map });
+        return ref.set({ handle: handle, createdAt: now, clips: map });
+      });
+    }).then(function () {
+      S.draft = [newClip()];
+      renderForm();
+      toast('บันทึกโค้ดแล้ว ' + count + ' คลิป');
+      window.scrollTo(0, 0);
+    }).catch(function (e) {
+      toast(writeErrorMessage(e));
+    }).then(function () {
+      S.saving = false; updateSaveBtn();
+    });
+  }
+
+  /* ---------- history ---------- */
+  function myClips() {
+    var out = [];
+    if (S.mine && S.mine.clips) Object.keys(S.mine.clips).forEach(function (k) {
+      var c = S.mine.clips[k]; if (c && typeof c === 'object' && !c.deletedAt) out.push(normClip(c));
+    });
+    return out;
+  }
+  function canSeeGc() { return S.gcVisible || S.isAdmin; }
+  function applyGcVisibility() {
+    var btn = $('#tabbtn-score');
+    btn.hidden = !canSeeGc();
+    if (btn.hidden && S.tab === 'score') setTab('send');
+    var sw = $('#gcVisible'); if (sw) sw.checked = S.gcVisible;
+    var lb = $('#gcVisibleLabel'); if (lb) lb.textContent = S.gcVisible ? 'ครีเอเตอร์เห็น GC Score แล้ว' : 'ครีเอเตอร์ยังไม่เห็น GC Score';
+    if (S.tab === 'score') renderScore();
+    renderHistory();
+  }
+  function renderScore() {
+    var box = $('#score'); if (!box) return;
+    if (!canSeeGc()) { box.innerHTML = ''; return; }
+    var clips = myClips(), now = Date.now();
+    var gc = clips.filter(isGc).length;
+    var used = clips.filter(function (c) { return statusOf(c, now) === 'used'; }).length;
+    var tier = gcTier(gc), next = gcNext(gc);
+    var prev = tier ? tier.gc : 0, pct = next ? Math.max(0, Math.min(100, (gc - prev) / (next.gc - prev) * 100)) : 100;
+    var rate = used ? Math.round(gc / used * 100) : 0;
+    var nextText = next
+      ? 'อีก ' + fmtNum(next.gc - gc) + ' GC ได้ Extra Com +' + next.extra + '%'
+      : 'คุณได้รับ Extra Com สูงสุดแล้ว';
+    var ladder = [{ gc: 0, extra: 0 }].concat(GC_TIERS).map(function (t) {
+      var on = (tier ? tier.gc : 0) === t.gc;
+      return '<li class="' + (on ? 'on' : '') + '"><b>' + fmtNum(t.gc) + ' GC</b><span>' + (t.extra ? 'Extra Com <em>+' + t.extra + '%</em>' : 'ค่าคอมพื้นฐาน') + '</span>' +
+        (on ? '<span>ระดับปัจจุบัน</span>' : '') + '</li>';
+    }).join('');
+    box.innerHTML =
+      '<div class="gc-hero">' +
+        '<div class="gc-hero__top"><div class="gc-num">' + fmtNum(gc) + '<small>GC</small></div>' +
+        '<span class="gc-tier' + (tier ? '' : ' gc-tier--none') + '">' + (tier ? 'Extra Com +' + tier.extra + '%' : 'ยังไม่มี Extra Com') + '</span></div>' +
+        '<div class="gc-bar" role="progressbar" aria-label="ความคืบหน้าไประดับถัดไป" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
+        '<p class="gc-next">' + nextText + '</p>' +
+      '</div>' +
+      '<ul class="gc-ladder">' + ladder + '</ul>' +
+      '<div class="gc-stats">' +
+        '<div><b>' + fmtNum(clips.length) + '</b><span>คลิปที่ส่งโค้ด</span></div>' +
+        '<div><b>' + fmtNum(used) + '</b><span>ยิงแอดแล้ว</span></div>' +
+        '<div><b>' + fmtNum(gc) + '</b><span>เกิดยอดขาย</span></div>' +
+        '<div><b>' + rate + '%</b><span>อัตราเกิดยอดขาย</span></div>' +
+      '</div>' +
+      (S.gcVisible ? '' : '<p class="gc-rule"><b>ตัวอย่างสำหรับทีมงาน</b> ครีเอเตอร์ยังไม่เห็นหน้านี้ เปิดได้ที่แท็บหลังบ้าน หัวข้อ GC Score</p>') +
+      '<p class="gc-rule"><b>วิธีนับ GC</b> แบรนด์จะบันทึกให้เมื่อคลิปที่ยิงแอดแล้วเกิดยอดขาย คลิปละ 1 GC ไม่ว่ายอดขายจะมากหรือน้อย Extra Com จ่ายเพิ่มจากค่าคอมพื้นฐาน ตรวจสอบได้ที่หน้าประวัติของฉัน</p>';
+  }
+
+  function renderHistory() {
+    var box = $('#history'), now = Date.now();
+    var clips = [];
+    if (S.mine && S.mine.clips) Object.keys(S.mine.clips).forEach(function (k) {
+      var c = S.mine.clips[k]; if (c && typeof c === 'object' && !c.deletedAt) clips.push(normClip(c));
+    });
+    clips.sort(function (a, b) { return b.submittedAt - a.submittedAt; });
+    if (!clips.length) {
+      box.innerHTML = '<div class="empty"><p>ยังไม่มีโค้ดที่ส่ง</p><button type="button" class="btn btn--ghost" data-go="send">ส่งโค้ดคลิปแรก</button></div>';
+      return;
+    }
+    box.innerHTML = '<ul class="hist">' + clips.map(function (c) {
+      var st = statusOf(c, now), soon = isSoon(c, now), exp = expiryText(c, now);
+      var link = validUrl(c.url) ? ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">เปิดคลิป</a>' : '';
+      return '<li><div class="hist__top"><span class="hist__prod">' + esc(c.productName || 'ไม่ระบุสินค้า') + '</span>' +
+        '<span class="pill pill--plain"><span class="dot dot--' + st + '" aria-hidden="true"></span>' + STATUS_LABEL[st] + '</span></div>' +
+        '<p class="hist__meta">@' + esc(c.handle) + ' ส่งเมื่อ ' + esc(fmtDate(c.submittedAt)) + (exp ? ' (' + esc(exp) + ')' : '') + link + '</p>' +
+        (isGc(c) && canSeeGc() ? '<p class="hist__meta"><span class="pill pill--gc">เกิดยอดขาย +1 GC</span></p>' : '') +
+        (c.note ? '<p class="hist__meta">หมายเหตุจากแบรนด์: ' + esc(c.note) + '</p>' : '') +
+        '<span class="code">' + esc(c.code) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* ---------- admin ---------- */
+  function allRows(deleted) {
+    var rows = [];
+    S.all.forEach(function (d) {
+      var clips = d.clips || {};
+      Object.keys(clips).forEach(function (cid) {
+        var c = clips[cid];
+        if (!c || typeof c !== 'object') return;
+        var r = normClip(c); r.uid = d.uid; r.cid = cid;
+        if (!r.deletedAt === !deleted) rows.push(r);
+      });
+    });
+    rows.sort(function (a, b) { return b.submittedAt - a.submittedAt; });
+    return rows;
+  }
+  function filteredRows(rows, now) {
+    var f = S.filter, q = f.q.trim().toLowerCase();
+    return rows.filter(function (r) {
+      var st = statusOf(r, now);
+      if (f.status === 'soon') { if (!isSoon(r, now)) return false; }
+      else if (f.status !== 'all' && st !== f.status) return false;
+      if (f.product !== 'all' && r.productId !== f.product) return false;
+      if (q && r.handle.toLowerCase().indexOf(q.replace(/^@/, '')) < 0 && r.code.toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function nameOf(uid) { var p = S.names[uid]; return (p && p.name) || ''; }
+
+  function renderAdmin() {
+    if (!S.isAdmin) return;
+    renderStats(); renderProductFilter(); renderClipTableSafe(); renderCreators(); renderProductList(); renderBannerList();
+  }
+
+  function renderStats() {
+    var now = Date.now(), n = { new: 0, soon: 0, used: 0, expired: 0 };
+    allRows().forEach(function (r) {
+      var st = statusOf(r, now);
+      if (st === 'new') n.new++;
+      if (isSoon(r, now)) n.soon++;
+      if (st === 'used') n.used++;
+      if (st === 'expired') n.expired++;
+    });
+    var items = [['new', 'รอยิงแอด'], ['soon', 'ใกล้หมดอายุใน ' + SOON_DAYS + ' วัน'], ['used', 'ยิงแอดแล้ว'], ['expired', 'หมดอายุ']];
+    $('#stats').innerHTML = items.map(function (it) {
+      return '<button type="button" class="stat" data-status="' + it[0] + '" aria-pressed="' + (S.filter.status === it[0]) + '"><b>' + n[it[0]] + '</b><span><span class="dot dot--' + (it[0] === 'soon' ? 'new' : it[0]) + '" aria-hidden="true"></span>' + it[1] + '</span></button>';
+    }).join('');
+  }
+
+  function renderProductFilter() {
+    var sel = $('#fproduct');
+    sel.innerHTML = '<option value="all">ทุกสินค้า</option>' + S.products.map(function (p) {
+      return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+    }).join('');
+    if (S.filter.product !== 'all' && !productById(S.filter.product)) S.filter.product = 'all';
+    sel.value = S.filter.product;
+    $('#fstatus').value = S.filter.status;
+  }
+
+  function renderClipTableSafe() {
+    var a = document.activeElement;
+    if (a && a.tagName === 'INPUT' && $('#clipTable').contains(a)) { S.adminPending = true; return; }
+    renderClipTable();
+  }
+
+  function renderTrash() {
+    var box = $('#trashBox'); if (!box) return;
+    var rows = allRows(true).sort(function (a, b) { return b.deletedAt - a.deletedAt; });
+    box.hidden = !rows.length;
+    $('#trashSummary').textContent = 'รายการที่ลบ (' + rows.length + ')';
+    $('#trashTable tbody').innerHTML = rows.slice(0, MAX_ROWS).map(function (r) {
+      var who = nameOf(r.deletedBy) || (r.deletedBy === S.uid ? 'คุณ' : '-');
+      var dt = r.deletedAt ? new Date(r.deletedAt) : null;
+      var when = dt ? fmtDate(r.deletedAt) + ' ' + ('0' + dt.getHours()).slice(-2) + ':' + ('0' + dt.getMinutes()).slice(-2) : '-';
+      return '<tr data-uid="' + esc(r.uid) + '" data-cid="' + esc(r.cid) + '"><td>' + esc(when) + '</td><td>' + esc(who) + '</td>' +
+        '<td><b>@' + esc(r.handle) + '</b></td><td>' + esc(r.productName) + '</td>' +
+        '<td><span class="code" title="' + esc(r.code) + '">' + esc(r.code) + '</span></td>' +
+        '<td><button type="button" class="btn-mini" data-act="restore">ดึงกลับ</button></td></tr>';
+    }).join('');
+  }
+  function renderClipTable() {
+    renderTrash();
+    var now = Date.now(), rows = allRows();
+    var dup = {};
+    rows.forEach(function (r) { dup[r.code] = (dup[r.code] || 0) + 1; });
+    var list = filteredRows(rows, now);
+    var tbody = $('#clipTable tbody'), empty = $('#tableEmpty'), wrap = $('#clipWrap');
+    if (!list.length) {
+      wrap.hidden = true; empty.hidden = false;
+      empty.textContent = rows.length ? 'ไม่มีโค้ดที่ตรงกับตัวกรอง ลองเปลี่ยนสถานะหรือคำค้น' : 'ยังไม่มีครีเอเตอร์ส่งโค้ดเข้ามา แชร์หน้านี้ให้ครีเอเตอร์เพื่อเริ่มรับโค้ด';
+      return;
+    }
+    wrap.hidden = false; empty.hidden = true;
+    var shown = list.slice(0, MAX_ROWS);
+    tbody.innerHTML = shown.map(function (r) {
+      var st = statusOf(r, now), soon = isSoon(r, now), exp = expiryText(r, now);
+      var stored = r.status === 'used' || r.status === 'invalid' ? r.status : 'new';
+      var name = nameOf(r.uid);
+      var link = validUrl(r.url) ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">เปิดคลิป</a>' : '<small>ลิงก์ไม่ถูกต้อง</small>';
+      return '<tr data-uid="' + esc(r.uid) + '" data-cid="' + esc(r.cid) + '">' +
+        '<td>' + esc(fmtDate(r.submittedAt)) + (exp ? '<small>' + esc(exp) + '</small>' : '') + '</td>' +
+        '<td><b>@' + esc(r.handle) + '</b>' + (name ? '<small>' + esc(name) + '</small>' : '') + '</td>' +
+        '<td>' + esc(r.productName) + '</td>' +
+        '<td><span class="code" title="' + esc(r.code) + '">' + esc(r.code) + '</span> <button type="button" class="btn-mini" data-act="copy">คัดลอก</button>' +
+          (dup[r.code] > 1 ? ' <span class="pill pill--warn">ซ้ำ ' + dup[r.code] + ' รายการ</span>' : '') + '</td>' +
+        '<td>' + link + '</td>' +
+        '<td><span class="stcell"><span class="dot dot--' + st + '" aria-hidden="true"></span><select data-act="status" aria-label="สถานะของโค้ด">' +
+          '<option value="new"' + (stored === 'new' ? ' selected' : '') + '>รอยิงแอด</option>' +
+          '<option value="used"' + (stored === 'used' ? ' selected' : '') + '>ยิงแอดแล้ว</option>' +
+          '<option value="invalid"' + (stored === 'invalid' ? ' selected' : '') + '>ใช้ไม่ได้</option></select></span>' +
+          (st === 'expired' ? '<small><span class="pill pill--expired">หมดอายุ</span></small>' : (soon ? '<small><span class="pill pill--warn">ใกล้หมดอายุ</span></small>' : '')) + '</td>' +
+        '<td><label class="salebox"><input type="checkbox" data-act="sale"' + (isGc(r) ? ' checked' : '') + '>เกิดยอดขาย</label></td>' +
+        '<td><input type="text" data-act="note" maxlength="200" placeholder="เพิ่มหมายเหตุ" aria-label="หมายเหตุ" value="' + esc(r.note) + '"></td>' +
+        '<td><span class="delcell"><button type="button" class="btn-mini" data-act="del">ลบ</button></span></td>' +
+        '</tr>';
+    }).join('') + (list.length > MAX_ROWS ? '<tr><td colspan="9"><small>แสดง ' + MAX_ROWS + ' จาก ' + list.length + ' รายการ ใช้ตัวกรองหรือดาวน์โหลด CSV เพื่อดูทั้งหมด</small></td></tr>' : '');
+  }
+
+  function renderCreators() {
+    var tbody = $('#creatorTable tbody'), now = Date.now(), by = {};
+    allRows().forEach(function (r) {
+      var c = by[r.uid] || (by[r.uid] = { uid: r.uid, handles: {}, total: 0, used: 0, gc: 0, last: 0 });
+      c.handles[r.handle] = true; c.total++; if (statusOf(r, now) === 'used') c.used++; if (isGc(r)) c.gc++;
+      if (r.submittedAt > c.last) c.last = r.submittedAt;
+    });
+    var list = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.gc - a.gc || b.total - a.total || b.last - a.last; });
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="6"><small>ยังไม่มีครีเอเตอร์ส่งโค้ด</small></td></tr>'; return; }
+    tbody.innerHTML = list.map(function (c) {
+      var name = nameOf(c.uid);
+      return '<tr><td><b>' + Object.keys(c.handles).map(function (h) { return '@' + esc(h); }).join(', ') + '</b>' + (name ? '<small>' + esc(name) + '</small>' : '') + '</td>' +
+        '<td>' + c.total + '</td><td>' + c.used + '</td><td><b>' + fmtNum(c.gc) + '</b></td>' +
+        '<td>' + (gcTier(c.gc) ? '<span class="pill pill--gc">+' + gcTier(c.gc).extra + '%</span>' : '<small>-</small>') + '</td>' +
+        '<td>' + esc(fmtDate(c.last)) + '</td></tr>';
+    }).join('');
+  }
+
+  function editorHtml(kind, cur, max, label) {
+    var v = S.editing && S.editing.kind === kind ? S.editing.value : cur;
+    return '<span class="pedit"><input type="text" data-act="ename" maxlength="' + max + '" aria-label="' + label + '" value="' + esc(v) + '">' +
+      '<span class="pedit__acts"><button type="button" class="btn-mini" data-act="esave">บันทึก</button>' +
+      '<button type="button" class="btn-mini" data-act="ecancel">ยกเลิก</button></span></span>';
+  }
+  function isEditing(kind, id) { return !!(S.editing && S.editing.kind === kind && S.editing.id === id); }
+  function renderProductList() {
+    var ul = $('#productList');
+    if (!S.products.length) { ul.innerHTML = '<li><span class="off" style="text-decoration:none">ยังไม่มีสินค้า เพิ่มรายการแรกด้านล่าง</span></li>'; return; }
+    ul.innerHTML = S.products.map(function (p) {
+      if (isEditing('p', p.id)) return '<li data-id="' + esc(p.id) + '"><span class="plist__main">' + thumb(p) + editorHtml('p', p.name, 80, 'ชื่อสินค้า') + '</span></li>';
+      return '<li data-id="' + esc(p.id) + '"><span class="plist__main">' + thumb(p) + '<span class="' + (p.active ? '' : 'off') + '">' + esc(p.name) + '</span></span>' +
+        '<span class="plist__acts"><button type="button" class="btn-mini" data-act="edit">แก้ไขชื่อ</button><label class="btn-mini">' + (p.image ? 'เปลี่ยนรูป' : 'เพิ่มรูป') +
+          '<input type="file" accept="image/*" class="sr" data-act="img" aria-label="' + (p.image ? 'เปลี่ยนรูป ' : 'เพิ่มรูป ') + esc(p.name) + '"></label>' +
+        '<button type="button" class="btn-mini" data-act="toggle">' + (p.active ? 'ซ่อนจากฟอร์ม' : 'แสดงในฟอร์ม') + '</button></span></li>';
+    }).join('');
+  }
+
+  function adminUpdate(uid, cid, patch, okMsg) {
+    var path = 'submissions/' + uid, body = { clips: {} };
+    body.clips[cid] = patch;
+    return enqueue(path, function () { return S.db.doc(path).update(body); })
+      .then(function () { if (okMsg) toast(okMsg); })
+      .catch(function (e) { toast(writeErrorMessage(e)); });
+  }
+
+  function copyText(t) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); ta.remove();
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function exportCsv() {
+    if (!S.downloads) return;
+    var now = Date.now(), list = filteredRows(allRows(), now);
+    if (!list.length) { toast('ไม่มีรายการให้ดาวน์โหลด'); return; }
+    var head = ['วันที่ส่ง', 'ช่อง TikTok', 'ผู้ส่ง', 'สินค้า', 'Gen code', 'ลิงก์คลิป', 'อนุญาต (วัน)', 'หมดอายุ', 'สถานะ', 'เกิดยอดขาย (GC)', 'หมายเหตุ'];
+    var lines = [head.map(csvCell).join(',')].concat(list.map(function (r) {
+      return [new Date(r.submittedAt).toISOString().slice(0, 10), '@' + r.handle, nameOf(r.uid), r.productName, r.code, r.url, r.days,
+        r.expiresAt ? new Date(r.expiresAt).toISOString().slice(0, 10) : '', STATUS_LABEL[statusOf(r, now)], isGc(r) ? 1 : 0, r.note].map(csvCell).join(',');
+    }));
+    S.downloads.save({ filename: 'drname-gencode-' + new Date().toISOString().slice(0, 10) + '.csv', data: '\uFEFF' + lines.join('\r\n') })
+      .then(function () { toast('ดาวน์โหลด CSV แล้ว ' + list.length + ' รายการ'); })
+      .catch(function (e) {
+        if (e && e.code === 'declined') return;
+        toast(e && e.code === 'rate_limited' ? 'มีหน้าต่างดาวน์โหลดเปิดอยู่ รอสักครู่แล้วลองใหม่' : 'ดาวน์โหลดไม่ได้ในมุมมองนี้');
+      });
+  }
+
+  /* ---------- campaign cover ---------- */
+  var MAX_BANNERS = 5, coverSig = '', coverTimer = null, coverPaused = false;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function activeBanners() { return S.banners.filter(function (b) { return b.active; }); }
+  function coverIndex() { var t = $('#coverTrack'); return t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0; }
+  function coverGo(i) {
+    var t = $('#coverTrack'), n = t.children.length; if (!n) return;
+    i = ((i % n) + n) % n;
+    t.scrollTo({ left: i * t.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  function coverDots() {
+    var i = coverIndex();
+    $$('#coverDots button').forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  function renderCover() {
+    var el = $('#cover'), list = activeBanners();
+    var show = list.length > 0 && S.tab !== 'admin';
+    el.hidden = !show;
+    var sig = list.map(function (b) { return b.id + ':' + b.name; }).join('|');
+    if (sig !== coverSig) {
+      coverSig = sig;
+      $('#coverTrack').innerHTML = list.map(function (b) {
+        return '<div class="cover__slide"><img src="' + esc(b.image) + '" alt="' + esc(b.name || 'ภาพแคมเปญจากแบรนด์') + '"></div>';
+      }).join('');
+      $('#coverDots').innerHTML = list.length > 1 ? list.map(function (b, i) {
+        return '<button type="button" data-i="' + i + '" aria-label="ดูภาพแคมเปญที่ ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '></button>';
+      }).join('') : '';
+      $('#coverTrack').scrollLeft = 0;
+    }
+    clearInterval(coverTimer); coverTimer = null;
+    if (show && list.length > 1 && !reduceMotion) {
+      coverTimer = setInterval(function () { if (!coverPaused && !document.hidden) coverGo(coverIndex() + 1); }, 6000);
+    }
+  }
+  function renderBannerList() {
+    var ul = $('#bannerList');
+    if (!S.banners.length) { ul.innerHTML = '<li><span class="off" style="text-decoration:none">ยังไม่มีภาพแคมเปญ อัปโหลดภาพแรกด้านล่าง</span></li>'; return; }
+    ul.innerHTML = S.banners.map(function (b) {
+      var img = '<img class="bthumb" src="' + esc(b.image) + '" alt="">';
+      if (isEditing('b', b.id)) return '<li data-id="' + esc(b.id) + '"><span class="plist__main">' + img + editorHtml('b', b.name, 60, 'ชื่อแคมเปญ') + '</span></li>';
+      return '<li data-id="' + esc(b.id) + '"><span class="plist__main">' + img +
+        '<span class="' + (b.active ? '' : 'off') + '">' + esc(b.name || 'ไม่มีชื่อ') + '</span></span>' +
+        '<span class="plist__acts"><button type="button" class="btn-mini" data-act="edit">แก้ไขชื่อ</button>' +
+        '<label class="btn-mini">เปลี่ยนภาพ<input type="file" accept="image/*" class="sr" data-act="bimg" aria-label="เปลี่ยนภาพแคมเปญ ' + esc(b.name) + '"></label>' +
+        '<button type="button" class="btn-mini" data-act="btoggle">' + (b.active ? 'ซ่อน' : 'แสดง') + '</button>' +
+        '<button type="button" class="btn-mini" data-act="bdelete">ลบ</button></span></li>';
+    }).join('');
+  }
+
+  /* ---------- users and roles (owner only, when the host provides accounts) ---------- */
+  var ROLE_LABEL = { owner: 'เจ้าของ', admin: 'แอดมิน', creator: 'ครีเอเตอร์' };
+  function renderUsers() {
+    if (!S.canManage || !S.account) return;
+    var tbody = $('#userTable tbody');
+    var a = document.activeElement;
+    if (a && a.tagName === 'SELECT' && tbody.contains(a)) return;
+    var q = S.userFilter.q.trim().toLowerCase().replace(/^@/, '');
+    var list = S.users.filter(function (u) {
+      if (S.userFilter.role !== 'all' && u.role !== S.userFilter.role) return false;
+      return !q || u.name.toLowerCase().indexOf(q) >= 0 || u.handle.toLowerCase().indexOf(q) >= 0;
+    });
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="4"><small>' + (S.users.length ? 'ไม่พบผู้ใช้ที่ตรงกับตัวกรอง' : 'ยังไม่มีผู้ใช้') + '</small></td></tr>'; return; }
+    tbody.innerHTML = list.slice(0, MAX_ROWS).map(function (u) {
+      var pic = /^https:\/\//.test(u.picture) ? '<img class="avatar" src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer">'
+        : '<span class="avatar avatar--none" aria-hidden="true">' + esc((u.name || '?').slice(0, 1)) + '</span>';
+      return '<tr data-id="' + esc(u.id) + '"><td><span class="urow">' + pic + '<b>' + esc(u.name || 'ไม่มีชื่อ') + '</b>' + (u.id === S.uid ? ' <span class="pill pill--plain">คุณ</span>' : '') + '</span></td>' +
+        '<td>' + (u.handle ? '@' + esc(u.handle) : '<small>ยังไม่เคยส่งโค้ด</small>') + '</td>' +
+        '<td>' + esc(fmtDate(u.lastLoginAt)) + '</td>' +
+        '<td><select data-act="role" aria-label="สิทธิ์ของ ' + esc(u.name) + '">' + ['creator', 'admin', 'owner'].map(function (r) {
+          return '<option value="' + r + '"' + (u.role === r ? ' selected' : '') + '>' + ROLE_LABEL[r] + '</option>';
+        }).join('') + '</select></td></tr>';
+    }).join('');
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    $$('.tabs button').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+    });
+    $('#handle').addEventListener('input', function () { S.handleTouched = true; });
+
+    var clips = $('#clips');
+    function onField(e) {
+      var el = e.target, field = el.getAttribute && el.getAttribute('data-field');
+      if (!field) return;
+      var t = el.closest('.ticket'); if (!t) return;
+      var c = draftByKey(t.getAttribute('data-key')); if (!c) return;
+      if (field === 'code' && e.type === 'change') { el.value = cleanCode(el.value); }
+      c[field] = el.value;
+      el.classList.remove('is-bad');
+      var er = document.getElementById('err-' + field + '-' + c.key);
+      if (er) { er.hidden = true; }
+    }
+    clips.addEventListener('input', onField);
+    clips.addEventListener('change', onField);
+    clips.addEventListener('click', function (e) {
+      var pb = e.target.closest('[data-act="picker"]');
+      if (pb) {
+        e.pickerHandled = true;
+        var pkey = pb.closest('.ticket').getAttribute('data-key');
+        S.openPicker = S.openPicker === pkey ? null : pkey;
+        refreshProductSelects();
+        return;
+      }
+      var opt = e.target.closest('.picker__opt');
+      if (opt) {
+        e.pickerHandled = true;
+        var okey = opt.closest('.ticket').getAttribute('data-key'), oc = draftByKey(okey);
+        if (oc) oc.productId = opt.getAttribute('data-pid');
+        S.openPicker = null;
+        refreshProductSelects();
+        var ob = document.getElementById('productId-' + okey);
+        if (ob) { ob.classList.remove('is-bad'); ob.focus(); }
+        var oe = document.getElementById('err-productId-' + okey);
+        if (oe) oe.hidden = true;
+        return;
+      }
+      var b = e.target.closest('[data-act="remove"]'); if (!b) return;
+      var key = b.closest('.ticket').getAttribute('data-key');
+      S.draft = S.draft.filter(function (c) { return c.key !== key; });
+      if (!S.draft.length) S.draft = [newClip()];
+      renderForm();
+    });
+    clips.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !S.openPicker) return;
+      var k = S.openPicker; S.openPicker = null; refreshProductSelects();
+      var kb = document.getElementById('productId-' + k); if (kb) kb.focus();
+    });
+    document.addEventListener('click', function (e) {
+      if (!S.openPicker || e.pickerHandled || (e.target.closest && e.target.closest('.picker'))) return;
+      S.openPicker = null; refreshProductSelects();
+    });
+    $('#addClip').addEventListener('click', function () {
+      if (S.draft.length >= 20) { toast('ส่งได้ครั้งละไม่เกิน 20 คลิป บันทึกชุดนี้ก่อนแล้วส่งต่อ'); return; }
+      var c = newClip(); S.draft.push(c); renderForm();
+      var f = document.getElementById('code-' + c.key); if (f) f.focus();
+    });
+    $('#saveBtn').addEventListener('click', save);
+    $('#history').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-go]'); if (b) setTab(b.getAttribute('data-go'));
+    });
+
+    $('#stats').addEventListener('click', function (e) {
+      var b = e.target.closest('.stat'); if (!b) return;
+      var v = b.getAttribute('data-status');
+      S.filter.status = S.filter.status === v ? 'all' : v;
+      $('#fstatus').value = S.filter.status;
+      renderStats(); renderClipTable();
+    });
+    $('#fstatus').addEventListener('change', function (e) { S.filter.status = e.target.value; renderStats(); renderClipTable(); });
+    $('#fproduct').addEventListener('change', function (e) { S.filter.product = e.target.value; renderClipTable(); });
+    $('#fq').addEventListener('input', function (e) { S.filter.q = e.target.value; renderClipTable(); });
+    $('#exportBtn').addEventListener('click', exportCsv);
+
+    var table = $('#clipTable');
+    table.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act="copy"]'); if (!b) return;
+      var codeEl = $('.code', b.closest('td'));
+      var code = codeEl ? codeEl.getAttribute('title') : '';
+      copyText(code).then(function (ok) {
+        if (ok) { toast('คัดลอกโค้ดแล้ว'); return; }
+        if (codeEl) { codeEl.style.maxWidth = 'none'; codeEl.style.whiteSpace = 'normal'; codeEl.style.wordBreak = 'break-all'; codeEl.style.userSelect = 'all'; }
+        toast('คัดลอกอัตโนมัติไม่ได้ เลือกโค้ดแล้วคัดลอกเอง');
+      });
+    });
+    table.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act="del"],[data-act="delok"],[data-act="delno"]'); if (!b) return;
+      var tr = b.closest('tr'), cell = b.closest('.delcell'); if (!tr || !cell) return;
+      var act = b.getAttribute('data-act');
+      if (act === 'del') {
+        S.adminPending = false;
+        cell.innerHTML = '<span>ยืนยันลบ?</span><button type="button" class="btn-mini btn-mini--danger" data-act="delok">ลบ</button><button type="button" class="btn-mini" data-act="delno">ยกเลิก</button>';
+        var ok = $('[data-act="delok"]', cell); if (ok) ok.focus();
+      } else if (act === 'delno') {
+        cell.innerHTML = '<button type="button" class="btn-mini" data-act="del">ลบ</button>';
+      } else {
+        b.disabled = true;
+        adminUpdate(tr.getAttribute('data-uid'), tr.getAttribute('data-cid'), { deletedAt: Date.now(), deletedBy: S.uid }, 'ลบรายการแล้ว ดึงกลับได้ที่หัวข้อรายการที่ลบ')
+          .then(function () { setTimeout(renderClipTableSafe, 0); });
+      }
+    });
+    $('#trashTable').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act="restore"]'); if (!b) return;
+      var tr = b.closest('tr'); b.disabled = true;
+      adminUpdate(tr.getAttribute('data-uid'), tr.getAttribute('data-cid'), { deletedAt: null, deletedBy: null }, 'ดึงรายการกลับแล้ว');
+    });
+    table.addEventListener('change', function (e) {
+      var el = e.target, act = el.getAttribute('data-act'); if (!act) return;
+      var tr = el.closest('tr'); if (!tr) return;
+      var uid = tr.getAttribute('data-uid'), cid = tr.getAttribute('data-cid');
+      if (act === 'status') {
+        var v = el.value, dt = $('.dot', tr); if (dt) dt.className = 'dot dot--' + v;
+        var patch = { status: v, usedAt: v === 'used' ? Date.now() : null };
+        if (v !== 'used') { patch.hasSale = false; var sb = $('[data-act="sale"]', tr); if (sb) sb.checked = false; }
+        adminUpdate(uid, cid, patch, 'อัปเดตสถานะ: ' + STATUS_LABEL[v]);
+      } else if (act === 'sale') {
+        var on = el.checked, sel = $('[data-act="status"]', tr);
+        var sp = { hasSale: on };
+        if (on && sel && sel.value !== 'used') { sp.status = 'used'; sp.usedAt = Date.now(); sel.value = 'used'; var d2 = $('.dot', tr); if (d2) d2.className = 'dot dot--used'; }
+        adminUpdate(uid, cid, sp, on ? 'บันทึกยอดขายแล้ว +1 GC' : 'ยกเลิกยอดขายแล้ว');
+      } else if (act === 'note') {
+        adminUpdate(uid, cid, { note: String(el.value).trim().slice(0, 200) }, 'บันทึกหมายเหตุแล้ว');
+      }
+    });
+    table.addEventListener('focusout', function () {
+      if (!S.adminPending) return;
+      S.adminPending = false;
+      setTimeout(renderClipTableSafe, 0);
+    });
+
+    function imgError() { toast('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'); }
+    function setNewImg(src) {
+      S.newImg = src || '';
+      $('#pimgView').innerHTML = S.newImg ? '<img src="' + esc(S.newImg) + '" alt="รูปสินค้าที่เลือก">' : '+ รูป';
+    }
+    $('#imgFile').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!f) return;
+      fileToThumb(f).then(setNewImg, imgError);
+    });
+    $('#newProduct').addEventListener('paste', function (e) {
+      var items = (e.clipboardData && e.clipboardData.items) || [];
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].kind === 'file' && /^image\//.test(items[i].type)) {
+          e.preventDefault();
+          fileToThumb(items[i].getAsFile()).then(function (src) { setNewImg(src); toast('ใส่รูปสินค้าแล้ว'); }, imgError);
+          return;
+        }
+      }
+    });
+    $('#productList').addEventListener('change', function (e) {
+      var el = e.target; if (el.getAttribute('data-act') !== 'img') return;
+      var f = el.files && el.files[0]; el.value = '';
+      var li = el.closest('li'); if (!f || !li) return;
+      var path = 'products/' + li.getAttribute('data-id');
+      fileToThumb(f).then(function (src) {
+        return enqueue(path, function () { return S.db.doc(path).update({ image: src }); })
+          .then(function () { toast('บันทึกรูปสินค้าแล้ว'); }, function (err) { toast(writeErrorMessage(err)); });
+      }, imgError);
+    });
+    function addProduct() {
+      var inp = $('#newProduct'), name = inp.value.trim();
+      if (!name) { inp.focus(); toast('พิมพ์ชื่อสินค้าก่อน'); return; }
+      if (S.products.some(function (p) { return p.name.toLowerCase() === name.toLowerCase(); })) { toast('มีสินค้าชื่อนี้อยู่แล้ว'); return; }
+      $('#addProduct').disabled = true;
+      S.db.collection('products').add({ name: name.slice(0, 80), active: true, createdAt: Date.now(), image: S.newImg || '' })
+        .then(function () { inp.value = ''; setNewImg(''); toast('เพิ่มสินค้าแล้ว'); })
+        .catch(function (e) { toast(writeErrorMessage(e)); })
+        .then(function () { $('#addProduct').disabled = false; });
+    }
+    $('#addProduct').addEventListener('click', addProduct);
+    $('#newProduct').addEventListener('keydown', function (e) { if (e.key === 'Enter') addProduct(); });
+    function startEdit(kind, id, name, listSel) {
+      S.editing = { kind: kind, id: id, value: name || '' };
+      if (kind === 'p') renderProductList(); else renderBannerList();
+      var inp = $(listSel + ' [data-act="ename"]'); if (inp) { inp.focus(); inp.select(); }
+    }
+    function stopEdit(kind) {
+      S.editing = null;
+      if (kind === 'p') renderProductList(); else renderBannerList();
+    }
+    function saveEdit(kind) {
+      var ed = S.editing; if (!ed || ed.kind !== kind) return;
+      var name = String(ed.value || '').trim();
+      if (kind === 'p') {
+        if (!name) { toast('พิมพ์ชื่อสินค้าก่อน'); return; }
+        if (S.products.some(function (x) { return x.id !== ed.id && x.name.toLowerCase() === name.toLowerCase(); })) { toast('มีสินค้าชื่อนี้อยู่แล้ว'); return; }
+      }
+      var path = (kind === 'p' ? 'products/' : 'settings/brand/banners/') + ed.id;
+      var btn = $((kind === 'p' ? '#productList' : '#bannerList') + ' [data-act="esave"]'); if (btn) btn.disabled = true;
+      enqueue(path, function () { return S.db.doc(path).update({ name: name.slice(0, kind === 'p' ? 80 : 60) }); })
+        .then(function () { stopEdit(kind); toast(kind === 'p' ? 'บันทึกชื่อสินค้าแล้ว' : 'บันทึกชื่อแคมเปญแล้ว'); },
+              function (err) { if (btn) btn.disabled = false; toast(writeErrorMessage(err)); });
+    }
+    [['#productList', 'p'], ['#bannerList', 'b']].forEach(function (pair) {
+      var list = $(pair[0]), kind = pair[1];
+      list.addEventListener('input', function (e) {
+        if (e.target.getAttribute('data-act') === 'ename' && S.editing) S.editing.value = e.target.value;
+      });
+      list.addEventListener('keydown', function (e) {
+        if (e.target.getAttribute('data-act') !== 'ename') return;
+        if (e.key === 'Enter') { e.preventDefault(); saveEdit(kind); }
+        if (e.key === 'Escape') stopEdit(kind);
+      });
+      list.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-act]'); if (!b) return;
+        var act = b.getAttribute('data-act'), li = b.closest('li'), id = li && li.getAttribute('data-id'); if (!id) return;
+        if (act === 'edit') {
+          var item = kind === 'p' ? productById(id) : S.banners.filter(function (x) { return x.id === id; })[0];
+          if (item) startEdit(kind, id, item.name, pair[0]);
+        } else if (act === 'esave') saveEdit(kind);
+        else if (act === 'ecancel') stopEdit(kind);
+      });
+    });
+    $('#bannerList').addEventListener('change', function (e) {
+      var el = e.target; if (el.getAttribute('data-act') !== 'bimg') return;
+      var f = el.files && el.files[0]; el.value = '';
+      var li = el.closest('li'); if (!f || !li) return;
+      var path = 'settings/brand/banners/' + li.getAttribute('data-id');
+      fileToCover(f).then(function (src) {
+        return enqueue(path, function () { return S.db.doc(path).update({ image: src }); })
+          .then(function () { toast('เปลี่ยนภาพแคมเปญแล้ว'); }, function (err) { toast(writeErrorMessage(err)); });
+      }, function (err) {
+        if (err && err.message === 'size') toast('ภาพนี้ใหญ่เกินไป ลองใช้ภาพที่รายละเอียดน้อยลง'); else imgError();
+      });
+    });
+    $('#productList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act="toggle"]'); if (!b) return;
+      var id = b.closest('li').getAttribute('data-id'), p = productById(id); if (!p) return;
+      var path = 'products/' + id;
+      enqueue(path, function () { return S.db.doc(path).update({ active: !p.active }); })
+        .catch(function (e) { toast(writeErrorMessage(e)); });
+    });
+    function saveBrand() {
+      var name = $('#brandInput').value.trim().slice(0, 60);
+      enqueue('settings/brand', function () { return S.db.doc('settings/brand').set({ name: name, logo: S.brand.logo }); })
+        .then(function () { toast('บันทึกชื่อแล้ว'); })
+        .catch(function (e) { toast(writeErrorMessage(e)); });
+    }
+    function saveLogo(src, okMsg) {
+      enqueue('settings/brand', function () { return S.db.doc('settings/brand').set({ name: S.brand.name, logo: src }); })
+        .then(function () { toast(okMsg); })
+        .catch(function (e) { toast(writeErrorMessage(e)); });
+    }
+    $('#logoFile').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!f) return;
+      fileToThumb(f, true).then(function (src) { saveLogo(src, 'บันทึกโลโก้แล้ว'); }, imgError);
+    });
+    $('#removeLogo').addEventListener('click', function () { saveLogo('', 'ลบโลโก้แล้ว'); });
+    $('#gcVisible').addEventListener('change', function (e) {
+      var on = e.target.checked, el = e.target;
+      el.disabled = true;
+      enqueue('settings/gc', function () { return S.db.doc('settings/gc').set({ visible: on }); })
+        .then(function () { toast(on ? 'เปิด GC Score ให้ครีเอเตอร์เห็นแล้ว' : 'ซ่อน GC Score จากครีเอเตอร์แล้ว'); },
+              function (err) { el.checked = !on; toast(writeErrorMessage(err)); })
+        .then(function () { el.disabled = false; });
+    });
+
+    $('#bannerFile').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!f) return;
+      if (S.banners.length >= MAX_BANNERS) { toast('ใส่ได้สูงสุด ' + MAX_BANNERS + ' ภาพ ลบภาพเก่าก่อนแล้วอัปโหลดใหม่'); return; }
+      var nameInp = $('#bannerName'), name = nameInp.value.trim().slice(0, 60);
+      fileToCover(f).then(function (src) {
+        return S.db.collection('settings/brand/banners').add({ image: src, name: name, active: true, createdAt: Date.now() })
+          .then(function () { nameInp.value = ''; toast('อัปโหลดภาพแคมเปญแล้ว'); }, function (err) { toast(writeErrorMessage(err)); });
+      }, function (err) {
+        if (err && err.message === 'size') toast('ภาพนี้ใหญ่เกินไป ลองใช้ภาพที่รายละเอียดน้อยลง'); else imgError();
+      });
+    });
+    $('#bannerList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]'); if (!b) return;
+      var li = b.closest('li'), id = li && li.getAttribute('data-id'); if (!id) return;
+      var path = 'settings/brand/banners/' + id, act = b.getAttribute('data-act');
+      if (act === 'btoggle') {
+        var cur = S.banners.filter(function (x) { return x.id === id; })[0]; if (!cur) return;
+        enqueue(path, function () { return S.db.doc(path).update({ active: !cur.active }); })
+          .catch(function (err) { toast(writeErrorMessage(err)); });
+      } else if (act === 'bdelete') {
+        if (b.getAttribute('data-sure') !== '1') {
+          b.setAttribute('data-sure', '1'); b.textContent = 'ยืนยันลบ';
+          setTimeout(function () { if (b.isConnected) { b.removeAttribute('data-sure'); b.textContent = 'ลบ'; } }, 3500);
+          return;
+        }
+        enqueue(path, function () { return S.db.doc(path).delete(); })
+          .then(function () { toast('ลบภาพแคมเปญแล้ว'); }, function (err) { toast(writeErrorMessage(err)); });
+      }
+    });
+    var cover = $('#cover'), track = $('#coverTrack'), dotRaf = 0;
+    track.addEventListener('scroll', function () {
+      if (dotRaf) return;
+      dotRaf = requestAnimationFrame(function () { dotRaf = 0; coverDots(); });
+    });
+    $('#coverDots').addEventListener('click', function (e) {
+      var d = e.target.closest('button'); if (d) coverGo(Number(d.getAttribute('data-i')));
+    });
+    ['pointerenter', 'focusin', 'touchstart'].forEach(function (ev) { cover.addEventListener(ev, function () { coverPaused = true; }, { passive: true }); });
+    ['pointerleave', 'focusout', 'touchend'].forEach(function (ev) { cover.addEventListener(ev, function () { coverPaused = false; }, { passive: true }); });
+    $('#saveBrand').addEventListener('click', saveBrand);
+
+    $('#uq').addEventListener('input', function (e) { S.userFilter.q = e.target.value; renderUsers(); });
+    $('#urole').addEventListener('change', function (e) { S.userFilter.role = e.target.value; renderUsers(); });
+    $('#userTable').addEventListener('change', function (e) {
+      var el = e.target; if (el.getAttribute('data-act') !== 'role') return;
+      var tr = el.closest('tr'), id = tr && tr.getAttribute('data-id'); if (!id) return;
+      var role = el.value, path = 'users/' + id;
+      el.disabled = true;
+      enqueue(path, function () { return S.db.doc(path).update({ role: role }); })
+        .then(function () { toast('เปลี่ยนสิทธิ์เป็น' + ROLE_LABEL[role] + 'แล้ว'); }, function (err) { toast(writeErrorMessage(err)); })
+        .then(function () { el.blur(); renderUsers(); });
+    });
+    $('#logoutBtn').addEventListener('click', function () {
+      if (S.account && typeof S.account.logout === 'function') S.account.logout();
+    });
+    $('#brandInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveBrand(); });
+  }
+
+  /* ---------- data ---------- */
+  function subscribe() {
+    var db = S.db;
+    db.collection('products').onSnapshot(function (snap) {
+      S.products = snap.docs.map(function (d) {
+        var x = d.data() || {};
+        return { id: d.id, name: String(x.name || '').slice(0, 80), active: x.active !== false, createdAt: Number(x.createdAt) || 0, image: safeImg(x.image) };
+      }).filter(function (p) { return p.name; }).sort(function (a, b) { return a.createdAt - b.createdAt; });
+      S.productsLoaded = true;
+      refreshProductSelects();
+      if (S.isAdmin) { renderProductFilter(); renderProductList(); }
+    }, function () { S.productsLoaded = true; refreshProductSelects(); });
+
+    db.doc('stats/popular').onSnapshot(function (snap) {
+      if (!snap.exists) return;
+      var x = snap.data() || {}, m = {};
+      Object.keys(x).forEach(function (k) { var n = Number(x[k]); if (n > 0) m[k] = n; });
+      S.popular = m;
+      refreshProductSelects();
+    }, function () {});
+
+    db.doc('settings/gc').onSnapshot(function (snap) {
+      var x = snap.exists ? (snap.data() || {}) : {};
+      S.gcVisible = x.visible === true;
+      applyGcVisibility();
+    }, function () {});
+
+    db.doc('settings/brand').onSnapshot(function (snap) {
+      var x = snap.exists ? (snap.data() || {}) : {};
+      S.brand = { name: String(x.name || '').trim().slice(0, 60), logo: safeImg(x.logo) };
+      var name = S.brand.name || DEFAULT_BRAND;
+      $('#brandName').textContent = name;
+      document.title = name;
+      var lg = $('#brandLogo');
+      if (S.brand.logo) { lg.src = S.brand.logo; lg.alt = 'โลโก้ ' + name; lg.hidden = false; }
+      else { lg.hidden = true; lg.removeAttribute('src'); }
+      $('#logoView').innerHTML = S.brand.logo ? '<img src="' + esc(S.brand.logo) + '" alt="โลโก้ปัจจุบัน" style="object-fit:contain;background:#fff">' : '+ โลโก้';
+      $('#removeLogo').hidden = !S.brand.logo;
+      var inp = $('#brandInput');
+      if (document.activeElement !== inp) inp.value = name === DEFAULT_BRAND ? '' : name;
+    }, function () {});
+
+    db.collection('settings/brand/banners').onSnapshot(function (snap) {
+      S.banners = snap.docs.map(function (d) {
+        var x = d.data() || {};
+        return { id: d.id, image: safeImg(x.image), name: String(x.name || '').slice(0, 60), active: x.active !== false, createdAt: Number(x.createdAt) || 0 };
+      }).filter(function (b) { return b.image; }).sort(function (a, b) { return b.createdAt - a.createdAt; });
+      renderCover();
+      if (S.isAdmin) renderBannerList();
+    }, function () {});
+
+    if (S.uid) {
+      db.doc('submissions/' + S.uid).onSnapshot(function (snap) {
+        S.mine = snap.exists ? (snap.data() || null) : null;
+        var h = $('#handle');
+        if (S.mine && S.mine.handle && !S.handleTouched && !h.value) h.value = '@' + String(S.mine.handle);
+        renderHistory(); if (S.tab === 'score') renderScore();
+      }, function () {});
+    }
+
+    if (S.canManage && S.account) {
+      db.collection('users').onSnapshot(function (snap) {
+        S.users = snap.docs.map(function (d) {
+          var x = d.data() || {};
+          return { id: d.id, name: String(x.name || ''), picture: String(x.picture || ''), role: String(x.role || 'creator'),
+            handle: String(x.handle || ''), createdAt: Number(x.createdAt) || 0, lastLoginAt: Number(x.lastLoginAt) || 0 };
+        }).sort(function (a, b) {
+          var o = { owner: 0, admin: 1, creator: 2 };
+          return (o[a.role] - o[b.role]) || (b.lastLoginAt - a.lastLoginAt);
+        });
+        renderUsers();
+      }, function () {});
+    }
+
+    if (S.isAdmin) {
+      db.collection('submissions').onSnapshot(function (snap) {
+        S.all = snap.docs.map(function (d) {
+          var x = d.data() || {};
+          return { uid: d.id, handle: String(x.handle || ''), clips: (x.clips && typeof x.clips === 'object') ? x.clips : {} };
+        });
+        renderStats(); renderClipTableSafe(); renderCreators();
+        if (S.user) {
+          var ids = S.all.map(function (d) { return d.uid; });
+          S.all.forEach(function (d) { Object.keys(d.clips || {}).forEach(function (k) { var c = d.clips[k]; if (c && c.deletedBy && ids.indexOf(c.deletedBy) < 0) ids.push(c.deletedBy); }); });
+          S.user.profiles(ids).then(function (ps) {
+            var changed = false;
+            ids.forEach(function (id) {
+              var n = (ps[id] && ps[id].name) || '';
+              if (nameOf(id) !== n) changed = true;
+            });
+            S.names = ps || {};
+            if (changed) { renderClipTableSafe(); renderCreators(); renderTrash(); }
+          });
+        }
+      }, function () { toast('โหลดรายการโค้ดไม่สำเร็จ เปิดหน้าใหม่อีกครั้ง'); });
+    }
+  }
+
+  function init() {
+    bind(); renderForm(); renderHistory(); updateSaveBtn();
+    var who = $('#who');
+    var c = window.claude;
+    if (!c || typeof c.use !== 'function') {
+      who.textContent = '';
+      notice('หน้านี้ต้องเปิดผ่าน claude.ai จึงจะบันทึกและดูข้อมูลได้');
+      S.productsLoaded = true; refreshProductSelects();
+      return;
+    }
+    Promise.all([c.use('db'), c.use('user'), c.use('downloads'), c.use('account')]).then(function (res) {
+      S.db = res[0]; S.user = res[1]; S.downloads = res[2]; S.account = res[3] || null;
+      return S.user ? S.user.me() : null;
+    }).then(function (me) {
+      if (me) { S.uid = me.id || null; S.isAdmin = !!me.canEdit; S.canManage = me.role ? me.role === 'owner' : S.isAdmin; }
+      $('#logoutBtn').hidden = !(S.account && me);
+      who.textContent = me && me.name ? 'เข้าใช้ในชื่อ ' + me.name : '';
+      if (!S.db) {
+        notice('ยังเชื่อมต่อที่เก็บข้อมูลไม่ได้ เปิดหน้านี้ใหม่ขณะล็อกอิน claude.ai');
+        S.productsLoaded = true; refreshProductSelects();
+        return;
+      }
+      if (!S.uid) notice('ไม่พบบัญชีของคุณในหน้านี้ จึงส่งโค้ดไม่ได้ ล็อกอิน claude.ai แล้วเปิดใหม่');
+      else S.locked = false;
+      if (S.isAdmin) {
+        $('#tabbtn-admin').hidden = false;
+        $('#exportBtn').hidden = !S.downloads;
+        $('#manageBox').hidden = !S.canManage;
+        $('#adminGrid').classList.toggle('admin-grid--one', !S.canManage);
+        $('#usersBox').hidden = !(S.canManage && S.account);
+        applyGcVisibility();
+      }
+      updateSaveBtn();
+      subscribe();
+    }).catch(function () {
+      who.textContent = '';
+      notice('เชื่อมต่อไม่สำเร็จ เปิดหน้านี้ใหม่อีกครั้ง');
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
