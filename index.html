@@ -2,11 +2,16 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.line-scdn.net; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; manifest-src 'self'; img-src 'self' data: blob: https://*.line-scdn.net; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dr.Name ระบบส่ง Gen code</title>
+<meta name="theme-color" content="#66C4C4">
+<meta name="apple-mobile-web-app-title" content="Dr.Name">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -108,6 +113,13 @@ main.wide{max-width:1180px}
 .howto ol{margin:0;padding:0 0 6px 1.3em}
 .howto p{font-size:.85rem;padding-bottom:14px}
 
+.howto--plain{background:var(--surface);color:var(--ink)}
+.howto--plain h3{font-size:.95rem;font-weight:600;margin:4px 0}
+.howto .btn-mini{display:inline-block;text-decoration:none;color:var(--ink);padding:8px 14px;margin:0 0 12px}
+.linegroup{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;background:#06C755;color:#04210F;border-radius:12px;padding:12px 16px;min-height:48px;font-weight:600;text-decoration:none}
+.linegroup small{display:block;font-weight:500}
+.linegroup__go{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+
 .panel{background:var(--surface);border-radius:14px;padding:16px;margin-top:20px}
 .field{margin-top:14px}
 .field:first-child{margin-top:0}
@@ -166,6 +178,13 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .hist__meta{color:var(--ink-3);font-size:.86rem;margin-top:2px}
 .code{font-family:var(--mono);font-size:.82rem;color:var(--ink-2)}
 .hist .code{display:block;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.samedays{margin-top:10px;padding:8px 12px}
+.daysedit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.daysedit legend{font-weight:600;font-size:.92rem;margin-bottom:6px;padding:0}
+.daysedit__acts{display:flex;gap:8px;margin-top:12px}
+.daysedit__acts .btn-mini,.hist__edit{min-height:36px;padding:6px 14px}
+.daysedit__acts [data-act="dsave"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.hist__edit{margin-top:10px}
 .hist a,.tbl a{color:var(--accent-deep);font-weight:500}
 .empty{background:var(--surface);border-radius:14px;padding:26px 18px;margin-top:20px;color:var(--ink-2);text-align:center}
 .empty .btn{margin-top:12px;width:auto}
@@ -329,6 +348,32 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
       </ol>
       <p>ชื่อเมนูอาจต่างกันเล็กน้อยตามเวอร์ชันของแอป</p>
     </details>
+    <details class="howto howto--plain" id="homeGuide" hidden>
+      <summary>เพิ่มไอคอน Dr.Name ไว้หน้าจอโฮม</summary>
+      <div id="homeInApp" hidden>
+        <p>คุณเปิดหน้านี้ในแอป LINE ต้องเปิดในเบราว์เซอร์ของเครื่องก่อน จึงจะเพิ่มไอคอนได้</p>
+        <a class="btn-mini" id="homeOpen" href="?openExternalBrowser=1">เปิดในเบราว์เซอร์</a>
+      </div>
+      <div id="homeIos">
+        <h3>iPhone (Safari)</h3>
+        <ol>
+          <li>แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น)</li>
+          <li>แตะ เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</li>
+          <li>ถ้ามีสวิตช์ เปิดเป็นเว็บแอป (Open as Web App) ให้ปิด จะได้ไม่ต้องเข้าสู่ระบบใหม่</li>
+          <li>แตะ เพิ่ม (Add)</li>
+        </ol>
+      </div>
+      <div id="homeAndroid">
+        <h3>Android (Chrome)</h3>
+        <ol>
+          <li>แตะจุดสามจุดมุมขวาบน</li>
+          <li>แตะ เพิ่มลงในหน้าจอหลัก (Add to Home screen)</li>
+          <li>แตะ เพิ่ม (Add)</li>
+        </ol>
+      </div>
+      <p>ครั้งต่อไปแตะไอคอนเพื่อเปิดหน้านี้ได้ทันที</p>
+    </details>
+    <a class="linegroup" id="lineGroup" target="_blank" rel="noopener noreferrer" hidden><span>กลุ่ม LINE ครีเอเตอร์<small>ติดตามข่าวและแคมเปญจากแบรนด์</small></span><span class="linegroup__go">เข้ากลุ่ม</span></a>
 
     <div class="panel">
       <div class="field">
@@ -420,6 +465,12 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
           <button type="button" class="btn btn--ghost" id="saveBrand">บันทึกชื่อ</button>
         </div>
         <p class="hint">แตะช่อง + โลโก้ เพื่อเลือกรูป โลโก้จะแสดงข้างชื่อบนหัวเว็บ <button type="button" class="btn-mini" id="removeLogo" hidden>ลบโลโก้</button></p>
+        <h2 class="mt">กลุ่ม LINE ครีเอเตอร์</h2>
+        <div class="inline-form">
+          <input id="lineGroupInput" type="url" inputmode="url" placeholder="https://line.me/…" aria-label="ลิงก์กลุ่ม LINE" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="button" class="btn btn--ghost" id="saveLineGroup">บันทึกลิงก์</button>
+        </div>
+        <p class="hint">ใส่ลิงก์แล้วปุ่มเข้ากลุ่มจะขึ้นในหน้าส่งโค้ด ลบลิงก์แล้วบันทึกเพื่อซ่อนปุ่ม</p>
         <h2 class="mt">ภาพแคมเปญ</h2>
         <ul class="plist" id="bannerList"></ul>
         <div class="inline-form">
@@ -543,6 +594,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
     var brand = cat.brand || {};
     s['settings/brand'] = { name: brand.name || '', logo: brand.logo || '' };
     s['stats/popular'] = cache.pop || {};
+    s['settings/links'] = { lineGroup: (cat.links && cat.links.line_group) || '' };
     s['settings/gc'] = { visible: !!(cat.gc && cat.gc.visible === true) };
     try { sset(BRAND_KEY, JSON.stringify(s['settings/brand'])); } catch (e) {}
 
@@ -628,6 +680,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
       }
       var ids = Object.keys(data.clips), chain = Promise.resolve();
       ids.forEach(function (id) {
+        if (data.clips[id] && data.clips[id].days !== undefined) {
+          chain = chain.then(function () { return call('clip_days', { id: id, days: data.clips[id].days }); });
+          return;
+        }
         if (data.clips[id] && data.clips[id].deletedAt !== undefined) {
           var del = !!data.clips[id].deletedAt;
           chain = chain.then(function () { return call(del ? 'clip_delete' : 'clip_restore', { id: id }); });
@@ -643,6 +699,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
       if (op === 'set') return done(call('product_add', pick(data, ['name', 'image'])));
       if (op === 'update') return done(call('product_update', Object.assign({ id: seg[1] }, pick(data, ['name', 'image', 'active']))));
       return unsupported();
+    }
+    if (path === 'settings/links') {
+      if (op === 'delete') return unsupported();
+      return done(call('links_set', { line_group: data.lineGroup || '' }));
     }
     if (path === 'settings/gc') {
       if (op === 'delete') return unsupported();
@@ -907,6 +967,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
       return x.protocol === 'https:' && (x.hostname === 'tiktok.com' || /\.tiktok\.com$/.test(x.hostname));
     } catch (e) { return false; }
   }
+  function safeLineUrl(s) {
+    s = String(s || '').trim();
+    return (s.length <= 300 && /^https:\/\/(line\.me|lin\.ee)\/[^\s"'<>]+$/.test(s)) ? s : '';
+  }
   function safeImg(s) {
     return (typeof s === 'string' && s.length < 200000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s)) ? s : '';
   }
@@ -1021,7 +1085,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
     mine: null,
     all: [], names: {},
     brand: { name: '', logo: '' }, banners: [], editing: null, gcVisible: false, popular: null,
-    draft: [newClip()], handleTouched: false, openPicker: null, newImg: '',
+    draft: [newClip()], handleTouched: false, openPicker: null, newImg: '', lineGroup: '', editDays: null,
     filter: { status: 'all', product: 'all', q: '' },
     saving: false, adminPending: false, tab: 'send'
   };
@@ -1088,6 +1152,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
     return null;
   }
 
+  function sameDaysText(d) { return 'ใช้ ' + esc(d) + ' วันกับทุกคลิป'; }
   function ticketHtml(c, i) {
     var k = esc(c.key), n = i + 1;
     var radios = PERIODS.map(function (d) {
@@ -1113,6 +1178,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
           '<p class="err" id="err-url-' + k + '" hidden></p></div>' +
         '<fieldset class="field"><legend>รหัสนี้อนุญาตกี่วัน</legend><div class="seg__opts">' + radios + '</div>' +
           '<p class="hint">เลือกให้ตรงกับที่ตั้งไว้ตอนสร้างรหัสใน TikTok</p>' +
+          (S.draft.length > 1 ? '<button type="button" class="btn-mini samedays" data-act="samedays"' + (c.days ? '' : ' hidden') + '>' + sameDaysText(c.days) + '</button>' : '') +
           '<p class="err" id="err-days-' + k + '" hidden></p></fieldset>' +
       '</div></article>';
   }
@@ -1304,8 +1370,9 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
     var box = $('#history'), now = Date.now();
     var clips = [];
     if (S.mine && S.mine.clips) Object.keys(S.mine.clips).forEach(function (k) {
-      var c = S.mine.clips[k]; if (c && typeof c === 'object' && !c.deletedAt) clips.push(normClip(c));
+      var c = S.mine.clips[k]; if (c && typeof c === 'object' && !c.deletedAt) { var r = normClip(c); r.cid = k; clips.push(r); }
     });
+    if (S.editDays && !clips.some(function (c) { return c.cid === S.editDays.cid && c.status === 'new'; })) S.editDays = null;
     clips.sort(function (a, b) { return b.submittedAt - a.submittedAt; });
     if (!clips.length) {
       box.innerHTML = '<div class="empty"><p>ยังไม่มีโค้ดที่ส่ง</p><button type="button" class="btn btn--ghost" data-go="send">ส่งโค้ดคลิปแรก</button></div>';
@@ -1319,8 +1386,47 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
         '<p class="hist__meta">@' + esc(c.handle) + ' ส่งเมื่อ ' + esc(fmtDate(c.submittedAt)) + (exp ? ' (' + esc(exp) + ')' : '') + link + '</p>' +
         (isGc(c) && canSeeGc() ? '<p class="hist__meta"><span class="pill pill--gc">เกิดยอดขาย +1 GC</span></p>' : '') +
         (c.note ? '<p class="hist__meta">หมายเหตุจากแบรนด์: ' + esc(c.note) + '</p>' : '') +
-        '<span class="code">' + esc(c.code) + '</span></li>';
+        '<span class="code">' + esc(c.code) + '</span>' + daysEditHtml(c) + '</li>';
     }).join('') + '</ul>';
+  }
+  function daysEditHtml(c) {
+    if (c.status !== 'new') return '';
+    var ed = S.editDays;
+    if (!ed || ed.cid !== c.cid) {
+      return '<button type="button" class="btn-mini hist__edit" data-act="dedit" data-cid="' + esc(c.cid) + '">แก้จำนวนวัน (' + c.days + ' วัน)</button>';
+    }
+    return '<div class="daysedit"><fieldset' + (ed.saving ? ' disabled' : '') + '><legend>รหัสนี้อนุญาตกี่วัน</legend><div class="seg__opts">' + PERIODS.map(function (d) {
+      return '<label><input type="radio" name="editdays" data-act="dpick" value="' + d + '"' + (ed.days === d ? ' checked' : '') + '><span>' + d + ' วัน</span></label>';
+    }).join('') + '</div>' +
+      '<p class="hint">นับจากวันที่ส่งโค้ด และต้องตรงกับที่ตั้งไว้ใน TikTok การแก้ตรงนี้ไม่ได้เปลี่ยนจำนวนวันใน TikTok</p>' +
+      '<div class="daysedit__acts"><button type="button" class="btn-mini" data-act="dsave">บันทึก</button><button type="button" class="btn-mini" data-act="dcancel">ยกเลิก</button></div></fieldset></div>';
+  }
+  function saveDays() {
+    var ed = S.editDays; if (!ed || ed.saving) return;
+    var path = 'submissions/' + S.uid, body = { clips: {} };
+    body.clips[ed.cid] = { days: ed.days };
+    ed.saving = true; renderHistory();
+    enqueue(path, function () { return S.db.doc(path).update(body); })
+      .then(function () { if (S.editDays === ed) S.editDays = null; toast('แก้เป็น ' + ed.days + ' วันแล้ว'); },
+            function (e) { ed.saving = false; toast(writeErrorMessage(e)); })
+      .then(renderHistory);
+  }
+
+  /* ---------- home screen guide and LINE group ---------- */
+  function setupHomeGuide() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua), inLine = /\bLine\//i.test(ua);
+    var installed = navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    $('#homeGuide').hidden = installed;
+    $('#homeInApp').hidden = !inLine;
+    $('#homeIos').hidden = android;
+    $('#homeAndroid').hidden = ios;
+  }
+  function renderLineGroup() {
+    var a = $('#lineGroup');
+    if (S.lineGroup) { a.href = S.lineGroup; a.hidden = false; } else { a.hidden = true; a.removeAttribute('href'); }
+    var inp = $('#lineGroupInput');
+    if (inp && document.activeElement !== inp) inp.value = S.lineGroup;
   }
 
   /* ---------- admin ---------- */
@@ -1616,6 +1722,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
       el.classList.remove('is-bad');
       var er = document.getElementById('err-' + field + '-' + c.key);
       if (er) { er.hidden = true; }
+      if (field === 'days') {
+        var sd = $('[data-act="samedays"]', t);
+        if (sd) { sd.textContent = sameDaysText(c.days); sd.hidden = false; }
+      }
     }
     clips.addEventListener('input', onField);
     clips.addEventListener('change', onField);
@@ -1641,6 +1751,17 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
         if (oe) oe.hidden = true;
         return;
       }
+      var same = e.target.closest('[data-act="samedays"]');
+      if (same) {
+        var skey = same.closest('.ticket').getAttribute('data-key'), src = draftByKey(skey);
+        if (!src || !src.days) return;
+        S.draft.forEach(function (c) { c.days = src.days; });
+        $$('#clips input[data-field="days"]').forEach(function (r) { r.checked = r.value === String(src.days); });
+        $$('#clips [data-act="samedays"]').forEach(function (x) { x.textContent = sameDaysText(src.days); x.hidden = false; });
+        $$('#clips [id^="err-days-"]').forEach(function (x) { x.hidden = true; });
+        toast('ตั้ง ' + src.days + ' วันให้ทั้ง ' + S.draft.length + ' คลิปแล้ว');
+        return;
+      }
       var b = e.target.closest('[data-act="remove"]'); if (!b) return;
       var key = b.closest('.ticket').getAttribute('data-key');
       S.draft = S.draft.filter(function (c) { return c.key !== key; });
@@ -1663,7 +1784,19 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
     });
     $('#saveBtn').addEventListener('click', save);
     $('#history').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-go]'); if (b) setTab(b.getAttribute('data-go'));
+      var b = e.target.closest('[data-go]'); if (b) { setTab(b.getAttribute('data-go')); return; }
+      var d = e.target.closest('button[data-act]'); if (!d) return;
+      var act = d.getAttribute('data-act');
+      if (act === 'dedit') {
+        var cid = d.getAttribute('data-cid'), cur = S.mine && S.mine.clips && S.mine.clips[cid]; if (!cur) return;
+        S.editDays = { cid: cid, days: Number(cur.days) };
+        renderHistory();
+        var r = $('#history input[name="editdays"]:checked'); if (r) r.focus();
+      } else if (act === 'dcancel') { S.editDays = null; renderHistory(); }
+      else if (act === 'dsave') saveDays();
+    });
+    $('#history').addEventListener('change', function (e) {
+      if (e.target.getAttribute('data-act') === 'dpick' && S.editDays) S.editDays.days = Number(e.target.value);
     });
 
     $('#stats').addEventListener('click', function (e) {
@@ -1904,6 +2037,15 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
     ['pointerenter', 'focusin', 'touchstart'].forEach(function (ev) { cover.addEventListener(ev, function () { coverPaused = true; }, { passive: true }); });
     ['pointerleave', 'focusout', 'touchend'].forEach(function (ev) { cover.addEventListener(ev, function () { coverPaused = false; }, { passive: true }); });
     $('#saveBrand').addEventListener('click', saveBrand);
+    function saveLineGroup() {
+      var inp = $('#lineGroupInput'), v = inp.value.trim();
+      if (v && !safeLineUrl(v)) { inp.focus(); toast('ลิงก์ต้องขึ้นต้นด้วย https://line.me/ หรือ https://lin.ee/'); return; }
+      enqueue('settings/links', function () { return S.db.doc('settings/links').set({ lineGroup: v }); })
+        .then(function () { toast(v ? 'บันทึกลิงก์กลุ่ม LINE แล้ว' : 'ซ่อนปุ่มกลุ่ม LINE แล้ว'); }, function (e) { toast(writeErrorMessage(e)); });
+    }
+    $('#saveLineGroup').addEventListener('click', saveLineGroup);
+    $('#lineGroupInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveLineGroup(); });
+    setupHomeGuide();
 
     $('#uq').addEventListener('input', function (e) { S.userFilter.q = e.target.value; renderUsers(); });
     $('#urole').addEventListener('change', function (e) { S.userFilter.role = e.target.value; renderUsers(); });
@@ -1941,6 +2083,11 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
       Object.keys(x).forEach(function (k) { var n = Number(x[k]); if (n > 0) m[k] = n; });
       S.popular = m;
       refreshProductSelects();
+    }, function () {});
+
+    db.doc('settings/links').onSnapshot(function (snap) {
+      S.lineGroup = safeLineUrl(snap.exists ? (snap.data() || {}).lineGroup : '');
+      renderLineGroup();
     }, function () {});
 
     db.doc('settings/gc').onSnapshot(function (snap) {
